@@ -21,10 +21,10 @@ function geo(){const W=hero.clientWidth,H=hero.clientHeight,mob=W<900;
 addEventListener('resize',geo);geo();
 
 /* the light goes where you point and stays there; press the carving and drag to turn it */
-const L={x:G.fx,y:G.fy,z:0,u:null,v:null},T=LKTurn.Turn(reduce);let on=false,mine=false;
+const A=LKTurn.Lamp,L={x:G.cx+A.D[0]*G.rh*.78,y:G.cy+A.D[1]*G.rh*.78,z:0,u:null,v:null},T=LKTurn.Turn(reduce);let on=false,mine=false;
 const put=(x,y)=>{L.u=(x-G.cx)/G.rh;L.v=(y-G.cy)/G.rh;mine=true;},loc=e=>{const r=hero.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
-hero.addEventListener('pointermove',e=>{if(T.drag)return T.move(e.clientX,e.clientY);if(e.pointerType==='mouse'&&!e.target.closest('.lkc'))put(...loc(e));});
-hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button,.lkc'))return;if(e.target===cv&&on){T.down(e.clientX,e.clientY,cv.offsetWidth);cv.setPointerCapture(e.pointerId);hero.classList.add('grab');}else if(e.pointerType==='mouse')put(...loc(e));});
+hero.addEventListener('pointermove',e=>{if(T.drag)return T.move(e.clientX,e.clientY);if(A.on&&e.pointerType==='mouse'&&!e.target.closest('.lkc'))put(...loc(e));});
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('a,button,.lkc'))return;if(e.target===cv&&on){T.down(e.clientX,e.clientY,cv.offsetWidth);cv.setPointerCapture(e.pointerId);hero.classList.add('grab');}else if(A.on&&e.pointerType==='mouse')put(...loc(e));});
 const rel=()=>{T.up();hero.classList.remove('grab');};addEventListener('pointerup',rel);addEventListener('pointercancel',rel);
 const ctl=LKTurn.Controls({turn:T,get:()=>[(L.x-G.cx)/G.rh/.8,(L.y-G.cy)/G.rh/.8],set:(x,y)=>{L.u=x*.8;L.v=y*.8;mine=true;}});$('#hint').append(ctl);
 
@@ -51,16 +51,16 @@ function frame(now){requestAnimationFrame(frame);if(!vis||!R.w||!t0)return;const
   mb.style.transform=`scaleX(${clamp(ct/.84,0,1).toFixed(3)})`;
   /* light */
   const dt=Math.min(.05,(now-(prev||now))/1000),done=ct>=.84;prev=now;if(done&&b3&&!on){on=true;$('#hint').classList.add('on');}
-  T.step(dt);const wait=!mine||!done,tx=wait?G.fx+(reduce?0:Math.sin(t*.55)*G.rh*.28):G.cx+L.u*G.rh,ty=wait?G.fy:G.cy+L.v*G.rh;
-  const k=reduce?1:1-Math.exp(-dt*(wait?3.5:18));L.x+=(tx-L.x)*k;L.y+=(ty-L.y)*k;if(on)ctl.draw();
+  T.step(dt);A.step(dt,reduce);if(!A.on)mine=false;const wait=!mine||!done,tx=G.cx+(wait?A.at(T.a)*.78:L.u)*G.rh,ty=G.cy+(wait?A.D[1]*.78:L.v)*G.rh;
+  const k=reduce?1:1-Math.exp(-dt*(wait?7:18));L.x+=(tx-L.x)*k;L.y+=(ty-L.y)*k;if(on)ctl.draw();
   orb.classList.toggle('on',done);orb.style.transform=`translate(${L.x.toFixed(1)}px,${L.y.toFixed(1)}px)`;
   {const s=G.s,ox=G.cx-P.nx*s,oy=G.cy-P.ny*s;glow.style.background=`radial-gradient(${(G.rh*1.25).toFixed(0)}px at ${(L.x-ox).toFixed(0)}px ${(L.y-oy).toFixed(0)}px,rgba(255,232,196,.95),rgba(255,214,160,.35) 45%,rgba(20,10,5,.55) 100%)`;}
-  L.z=G.rh*.6;
+  L.z=G.rh*A.mix(.5,.6);
   const r={left:G.cx-cv.offsetWidth/2,top:G.cy-G.rh/2,width:cv.offsetWidth,height:G.rh},sx=R.w/r.width;
-  const s={cut:cutU,oil:oilU,scale:G.rh*Math.min((devicePixelRatio||1)*1.4,2)/R.h*(cutU>=0&&cutU<2?.62:1),hmax:54,nk:1.818,wood,spec:.28,amb:.13,lc,
-    point:1,P:[(L.x-r.left)*sx,(L.y-r.top)*sx,L.z*sx],R:L.z*sx*2.1,gain:1.45};
+  const s={cut:cutU,oil:oilU,scale:G.rh*Math.min((devicePixelRatio||1)*1.4,2)/R.h*(cutU>=0&&cutU<2?.62:1),hmax:54,nk:1.818,wood,spec:A.mix(.22,.28),amb:A.mix(.15,.13),lc,
+    point:1,P:[(L.x-r.left)*sx,(L.y-r.top)*sx,L.z*sx],R:L.z*sx*A.mix(3.6,2.1),gain:A.mix(1.6,1.45)};
   const t3=on&&(T.busy()||Math.abs(Math.sin(T.a/2))>.002||Math.abs(T.b)>.002);
-  const kk=[T.a.toFixed(4),T.b.toFixed(4),cutU.toFixed(4),oilU.toFixed(3),s.P.map(v=>v.toFixed(1)).join(),s.gain.toFixed(3),s.scale.toFixed(2)].join('|');
+  const kk=[T.a.toFixed(4),T.b.toFixed(4),cutU.toFixed(4),oilU.toFixed(3),s.P.map(v=>v.toFixed(1)).join(),B.ver,s.gain.toFixed(3),A.k.toFixed(3),s.scale.toFixed(2)].join('|');
   if(kk!==key){key=kk;if(t3){s.yaw=T.a;s.pitch=T.b;s.scale=G.rh*Math.min((devicePixelRatio||1)*1.2,2)/R.h;B.draw(s);}else R.draw(s);
     const th=.026*G.rh,f=th/Math.max(L.z-th,30);let dx=(G.cx-L.x)*f,dy=(G.cy-L.y)*f;const m=Math.hypot(dx,dy);if(m>60){dx*=60/m;dy*=60/m;}
     cv.style.filter=`drop-shadow(${dx.toFixed(1)}px ${dy.toFixed(1)}px ${(6+m*.5).toFixed(1)}px rgba(0,0,0,.6))`;c3.style.filter=cv.style.filter;}

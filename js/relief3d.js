@@ -61,7 +61,7 @@
     opt = opt || {};
     const pad = opt.pad || .15;
     const gl = cv.getContext('webgl', { premultipliedAlpha: false, alpha: true, antialias: true, depth: true });
-    const api = { ok: !!gl, w: 0, h: 0 };
+    const api = { ok: !!gl, w: 0, h: 0, ver: 0 };
     if (!gl) { api.ready = Promise.resolve(api); api.draw = () => {}; return api; }
     const sh = (ty, src) => { const o = gl.createShader(ty); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; };
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { api.ok = false; api.ready = Promise.resolve(api); api.draw = () => {}; return api; } gl.useProgram(pr);
@@ -103,7 +103,7 @@
         const gi = new Image(); gi.src = (opt.grain || window.LARK_GRAIN || '/media/grain_walnut.jpg');
         gi.onload = () => { const g = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, g); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, gi);
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); gl.activeTexture(gl.TEXTURE0); };
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); gl.activeTexture(gl.TEXTURE0); api.ver++; };
         gl.uniform2f(U.res, W, H);
         res(api);
       };
