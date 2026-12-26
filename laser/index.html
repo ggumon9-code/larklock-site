@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Laser engraving files · 3D illusion cutting boards · Larklock</title>
+<meta name="description" content="Laser files for diode, CO2 and fiber lasers: 3D illusion cutting boards with a blank ribbon for a family name. Pick a design, type a name, watch it burn.">
+<link rel="canonical" href="https://larklock.com/laser/">
+<meta name="theme-color" content="#0F0A07">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Larklock"><meta property="og:url" content="https://larklock.com/laser/">
+<meta property="og:title" content="Laser engraving files · 3D illusion cutting boards · Larklock"><meta property="og:description" content="Laser files for diode, CO2 and fiber lasers: 3D illusion cutting boards with a blank ribbon for a family name. Pick a design, type a name, watch it burn.">
+<meta property="og:image" content="https://larklock.com/og/laser.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A deer cutting board engraved with a family name">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Larklock", "item": "https://larklock.com/"}, {"@type": "ListItem", "position": 2, "name": "Laser", "item": "https://larklock.com/laser/"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="only dark"><style>:root{color-scheme:only dark}
+
+/* VOICE: the workshop at night, but the only light is the beam
+   IDEA: the visitor engraves a real board: their name, their wood, line by line, exactly the raster a laser runs
+   PICTURE: simulated engraving made from the files in the listing, never a photo claim
+   COLOUR and TYPE: studio walnut dark, ember accent; Cinzel, Cormorant, Manrope, JetBrains Mono
+   LAYOUT: the machine first (board left, controls right), what is in the file, shelf of 19 listings, footer */
+
+/* VOICE: a quiet workshop at night, one lamp, objects that are real
+   IDEA: the home page is the lobby of the exhibition; the first thing you see is a carving being cut, then lit by the candle you can take
+   PICTURE: the chapel niche from room I, live relief from the real height map
+   COLOUR and TYPE: walnut dark #120C08, candle #F0CE94, ember #E8743A; Cinzel caps, Cormorant italic, Manrope text, JetBrains Mono labels
+   LAYOUT: full-screen hero, then doors, rooms, collection, laser, add-ons, note, footer */
+:root{--bg:#120C08;--bg2:#1A120C;--ink:#F2E7D5;--mut:#B9A68A;--dim:#7E6C57;--gold:#F0CE94;--ember:#E8743A;--line:rgba(255,226,180,.14)}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.mono{font:500 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-weight:600;margin:0}
+.cap{font-family:Cinzel,serif;letter-spacing:.04em}
+.it{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:2px;text-decoration:none;font:600 12px/1 Manrope;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s,box-shadow .3s}
+.btn.solid{background:var(--ink);color:#16100B}.btn.solid:hover{background:#fff;box-shadow:0 0 40px rgba(240,206,148,.35)}
+.btn.line{background:transparent;color:var(--ink);cursor:pointer;border:1px solid rgba(242,231,213,.35)}.btn.line:hover{border-color:var(--gold);color:var(--gold)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,backdrop-filter .4s}
+header.solid{background:rgba(18,12,8,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.seal{width:30px;height:30px;border:1px solid rgba(242,231,213,.55);border-radius:50%;display:grid;place-items:center;font:600 15px Cinzel}
+.brand b{font:600 12px Cinzel;letter-spacing:.32em}.brand span{color:var(--dim);font-size:10px}
+nav.main{display:flex;gap:30px}nav.main a{text-decoration:none;font:500 11px "JetBrains Mono";letter-spacing:.16em;text-transform:uppercase;color:var(--mut);transition:color .3s}nav.main a:hover{color:var(--gold)}
+.shop{font:500 11px "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(242,231,213,.3);border-radius:99px;padding:8px 14px}
+.shop:hover{border-color:var(--gold);color:var(--gold)}
+
+
+/* lamp that follows you down the page */
+.lamp{position:fixed;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(closest-side,rgba(255,190,120,.10),rgba(255,170,90,.04) 45%,transparent);mix-blend-mode:screen;opacity:0;transition:opacity .8s}
+.lamp.on{opacity:1}
+main>section,main>div{position:relative;z-index:2}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}.rv.d4{transition-delay:.48s}
+
+.sec{padding:120px 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:54px}
+.sh h2{font:600 clamp(34px,4vw,56px)/1.02 Cinzel,serif}.sh h2 em{font:italic 500 1.02em "Cormorant Garamond",serif;color:var(--gold)}
+.sh p{color:var(--mut);margin:0;max-width:470px;justify-self:end}
+.ctl{display:flex;flex-direction:column;gap:22px}
+.ctl label span,.ctl .grp>span{display:block;color:var(--mut);margin-bottom:9px;font-size:11.5px}
+.ctl input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(240,206,148,.5);color:var(--ink);font:600 30px/1.3 Cinzel,serif;padding:4px 0 8px;outline:none;letter-spacing:.04em}
+.ctl input:focus{border-color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(242,231,213,.28);background:transparent;color:var(--ink);font:500 12.5px Manrope;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .25s,background .25s}
+.chips button:hover{border-color:var(--gold)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#16100B;border-color:var(--ink)}
+.chips i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.bitnote{color:#D9C9AF;font-size:14.5px;min-height:44px;margin:0}.bitnote b{color:#FF8A4C}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+header{background:rgba(18,12,8,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{padding:104px 0 60px;background:radial-gradient(70% 60% at 34% 48%,#2A1A10,var(--bg) 74%)}
+.lz{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:60px;align-items:center}
+.bed{position:relative;height:min(720px,calc(100svh - 150px));min-height:520px;display:grid;place-items:center}
+.bed canvas{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 30px 34px rgba(0,0,0,.6)) drop-shadow(0 4px 5px rgba(0,0,0,.5))}
+.lz h1{font:600 clamp(36px,3.8vw,56px)/1 Cinzel,serif;margin:16px 0 14px}.lz h1 em{display:block;font:italic 500 1.02em "Cormorant Garamond",serif;color:var(--ember)}
+.lz .lede{color:#D9C9AF;margin:0 0 24px;max-width:430px}
+.kick2{color:var(--ember)}
+.ctl{gap:20px}
+.chips button{min-height:42px}
+.prog{height:2px;background:var(--line);margin:4px 0 8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ember);transform-origin:0 0;transform:scaleX(0)}
+.lst{color:var(--mut);font-size:11.5px;min-height:32px}
+.buy2{display:flex;gap:10px;flex-wrap:wrap}
+.fine{color:var(--mut);font-size:13.5px;margin:0}
+.inside{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--line);padding-top:30px}
+.inside h3{font:600 17px Cinzel,serif;margin-bottom:8px}.inside p{margin:0;color:var(--mut);font-size:15px}
+.shelfg{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.bd{text-decoration:none;display:block}.bd .ph{position:relative;aspect-ratio:3/4;background:radial-gradient(80% 70% at 45% 35%,#33251B,#1B130D);border-radius:4px;padding:16px;overflow:hidden}
+.bd img{position:absolute;inset:7%;margin:auto;height:86%;width:auto;max-width:86%;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55));transition:transform .5s cubic-bezier(.2,.7,.2,1)}.bd:hover img{transform:translateY(-6px) rotate(-1.2deg)}
+.bd b{display:block;margin-top:12px;font:600 15px Cinzel,serif}.bd span{color:var(--mut);font-size:13.5px}
+.packs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.packs a{text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:22px;transition:border-color .3s}.packs a:hover{border-color:var(--ember)}
+.packs b{font:600 17px Cinzel,serif;display:block;margin-bottom:6px}.packs span{color:var(--mut);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--mut)}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:1000px){.lz{grid-template-columns:1fr;gap:22px}.top{padding-top:84px}.bed{height:58svh;min-height:400px;order:-1}.shelfg{grid-template-columns:repeat(2,1fr)}.inside,.packs{grid-template-columns:1fr 1fr}nav.main{display:none}.sh{grid-template-columns:1fr;gap:16px}.sh p{justify-self:start}.sec{padding:76px 0}.wrap{padding:0 20px}}
+@media (max-width:560px){.packs,.inside{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.bd img{transition:none}}
+</style></head><body>
+<script>/* arriving through a door: hold the picture the visitor was flying towards until this page is drawn */
+try{const v=JSON.parse(sessionStorage.getItem('lk_door')||'null');if(v){sessionStorage.removeItem('lk_door');window.__door=v.s||'';const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;pointer-events:none;transition:opacity .7s ease;background:#0B0705 center/cover no-repeat'+(v.img?` url("${v.img}")`:'');document.body.appendChild(d);
+/* the picture was taken in another window shape: slide it onto the live piece while it fades */
+const fit=()=>{const e=v.s==='done'&&document.querySelector('.bed canvas');if(!e)return;const r=e.getBoundingClientRect(),W=innerWidth,H=innerHeight,ph=/_m\./.test(v.img||''),q=ph?[56.8,84,276.4]:[283.6,149,372.7],iw=ph?390:1440,ih=ph?844:810,s=Math.max(W/iw,H/ih),x=(W-iw*s)/2+q[0]*s,y=(H-ih*s)/2+q[1]*s,k=r.width/(q[2]*s);if(!r.width||Math.abs(k-1)+Math.abs(r.x-x)/W+Math.abs(r.y-y)/H<.006)return;d.style.transformOrigin='0 0';d.style.boxShadow='0 0 0 100vmax #0F0A07';d.style.transition='opacity .55s ease .3s,transform .6s cubic-bezier(.5,0,.2,1)';d.style.transform=`translate(${r.x-x*k}px,${r.y-y*k}px) scale(${k})`;};
+addEventListener('load',()=>setTimeout(()=>{fit();d.style.opacity=0;setTimeout(()=>d.remove(),1000);},v.img?450:150));}}catch(e){}</script>
+<header><div class="wrap bar"><a class="brand" href="/"><span class="seal">L</span><b>LARKLOCK</b><span class="mono">Laser</span></a>
+<nav class="main" aria-label="Houses"><a href="/studio/">Studio</a><a href="/#table">Party games</a><a href="/#printables">Printables</a><a href="/shop/">Everything</a></nav>
+<a class="shop" href="https://larklock.etsy.com">Etsy shop ↗</a></div></header>
+<main>
+<section class="top" id="burn"><div class="wrap lz">
+ <div class="bed"><canvas aria-label="Cutting board being engraved by a laser, with the name you typed"></canvas></div>
+ <div>
+  <span class="mono kick2">Laser files</span><h1>Your name,<em>burned in.</em></h1>
+  <p class="lede">Pick a board, type a family name, and the beam engraves it line by line.</p>
+  <div class="ctl">
+   <label><span class="mono">Family name</span><input name="fam" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Family name for the ribbon"></label>
+   <div class="grp"><span class="mono">Design</span><div class="chips" id="mot"></div></div>
+   <div class="grp"><span class="mono">Material</span><div class="chips"><button data-mat="maple"><i style="background:#C98B4A"></i>Maple</button><button data-mat="slate"><i style="background:#5b6064"></i>Slate</button><button data-act="again">Burn again</button></div></div>
+   <div aria-live="polite"><div class="prog"><i></i></div><div class="mono lst"></div></div>
+   <div class="buy2"><a class="btn solid" data-act="buy" href="https://larklock.etsy.com">Get this board ↗</a><button class="btn line" data-act="save" type="button">Save image</button></div>
+   <p class="fine">Simulated from the files in the listing, not a photo. The ribbon comes blank; you add the name as text in your laser software.</p>
+  </div>
+ </div>
+</div></section>
+<section class="sec" style="padding-top:60px"><div class="wrap"><div class="inside rv">
+ <div><h3>Diode &amp; CO2</h3><p>One-pass grayscale and ready-dithered Jarvis files, for wood and for slate.</p></div>
+ <div><h3>Fiber &amp; 3D mode</h3><p>A 16-bit depth map for lasers that carve in layers.</p></div>
+ <div><h3>Board outline</h3><p>An SVG in millimetres with the hanging hole, 8 inches wide.</p></div>
+ <div><h3>Blank ribbon</h3><p>Left empty on purpose, for a family name or a date.</p></div>
+</div></div></section>
+<section class="sec" id="boards" style="padding-top:20px"><div class="wrap">
+ <div class="sh rv"><h2>The boards<br><em>on the shelf</em></h2><p>Fifteen designs, sold one by one or in sets. Every link opens its own listing.</p></div>
+ <div class="shelfg rv" id="shelf"></div>
+ <div class="packs rv">
+  <a href="https://larklock.etsy.com/listing/4646976731"><b>Garden set</b><span>4 boards ↗</span></a>
+  <a href="https://larklock.etsy.com/listing/4646978053"><b>Wildlife set</b><span>5 boards ↗</span></a>
+  <a href="https://larklock.etsy.com/listing/4646979469"><b>Farmhouse set</b><span>7 boards, with a Christmas Highland cow ↗</span></a>
+  <a href="https://larklock.etsy.com/listing/4646978396"><b>Complete collection</b><span>All 16 boards ↗</span></a>
+ </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Larklock Laser</span><span><a href="/">larklock.com</a> · <a href="/studio/">Studio</a> · <a href="https://larklock.etsy.com">Etsy shop</a></span></div></footer>
+<script src="/js/save.js?v=ae750d5d"></script><script src="/js/laser_data.js?v=81331012"></script><script src="/js/laser.js?v=f27d79e9"></script>
+</body></html>

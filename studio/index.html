@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Larklock Studio · CNC reliefs, laser files, Blender add-ons</title>
+<meta name="description" content="CNC relief files, laser engraving files and the Blender add-ons they are made with. Every carving here is lit live from the height map you download.">
+<link rel="canonical" href="https://larklock.com/studio/">
+<meta name="theme-color" content="#0B0705">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Larklock"><meta property="og:url" content="https://larklock.com/studio/">
+<meta property="og:title" content="Larklock Studio · CNC reliefs, laser files, Blender add-ons"><meta property="og:description" content="CNC relief files, laser engraving files and the Blender add-ons they are made with. Every carving here is lit live from the height map you download.">
+<meta property="og:image" content="https://larklock.com/og/studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Holy Family relief in walnut, lit by a candle in a chapel niche">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Larklock", "item": "https://larklock.com/"}, {"@type": "ListItem", "position": 2, "name": "Studio", "item": "https://larklock.com/studio/"}]}</script>
+<meta name="color-scheme" content="only dark"><style>:root{color-scheme:only dark}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet workshop at night, one lamp, objects that are real
+   IDEA: the home page is the lobby of the exhibition; the first thing you see is a carving being cut, then lit by the candle you can take
+   PICTURE: the chapel niche from room I, live relief from the real height map
+   COLOUR and TYPE: walnut dark #120C08, candle #F0CE94, ember #E8743A; Cinzel caps, Cormorant italic, Manrope text, JetBrains Mono labels
+   LAYOUT: full-screen hero, then doors, rooms, collection, laser, add-ons, note, footer */
+:root{--bg:#120C08;--bg2:#1A120C;--ink:#F2E7D5;--mut:#B9A68A;--dim:#7E6C57;--gold:#F0CE94;--ember:#E8743A;--line:rgba(255,226,180,.14)}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+.mono{font:500 11px/1.4 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-weight:600;margin:0}
+.cap{font-family:Cinzel,serif;letter-spacing:.04em}
+.it{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:2px;text-decoration:none;font:600 12px/1 Manrope;letter-spacing:.14em;text-transform:uppercase;transition:background .3s,color .3s,box-shadow .3s}
+.btn.solid{background:var(--ink);color:#16100B}.btn.solid:hover{background:#fff;box-shadow:0 0 40px rgba(240,206,148,.35)}
+.btn.line{background:transparent;color:var(--ink);cursor:pointer;border:1px solid rgba(242,231,213,.35)}.btn.line:hover{border-color:var(--gold);color:var(--gold)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,backdrop-filter .4s}
+header.solid{background:rgba(18,12,8,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.seal{width:30px;height:30px;border:1px solid rgba(242,231,213,.55);border-radius:50%;display:grid;place-items:center;font:600 15px Cinzel}
+.brand b{font:600 12px Cinzel;letter-spacing:.32em}.brand span{color:var(--dim);font-size:10px}
+nav.main{display:flex;gap:30px}nav.main a{text-decoration:none;font:500 11px "JetBrains Mono";letter-spacing:.16em;text-transform:uppercase;color:var(--mut);transition:color .3s}nav.main a:hover{color:var(--gold)}
+.shop{font:500 11px "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(242,231,213,.3);border-radius:99px;padding:8px 14px}
+.shop:hover{border-color:var(--gold);color:var(--gold)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#0B0705}
+.hero .room{position:absolute;left:0;top:0;transform-origin:0 0}
+.hero .room video,.hero .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero canvas.rl{position:absolute;transform:translate(-50%,-50%);z-index:2;touch-action:none}
+.hero .veil{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgba(11,7,5,.92) 0%,rgba(11,7,5,.72) 30%,rgba(11,7,5,0) 56%),linear-gradient(0deg,rgba(11,7,5,.9) 0%,rgba(11,7,5,0) 26%)}
+.orb{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;z-index:5;pointer-events:none;background:#FFF4DD;box-shadow:0 0 12px 4px rgba(255,214,150,.9),0 0 60px 22px rgba(255,170,90,.35);opacity:0;transition:opacity .6s}
+.orb.on{opacity:1}
+.hero .copy{position:absolute;z-index:6;left:max(28px,calc((100vw - 1240px)/2 + 28px));top:50%;transform:translateY(-46%);width:min(520px,44vw)}
+.kick{color:var(--gold);display:flex;gap:14px;align-items:center}.kick:before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+.hero h1{margin:22px 0 18px;font:600 clamp(48px,6.4vw,96px)/.95 Cinzel,serif;letter-spacing:.02em}
+.hero h1 em{display:block;font:italic 500 .86em/1 "Cormorant Garamond",serif;color:var(--gold);letter-spacing:0;margin-top:.08em}
+.hero p.lede{color:#D9C9AF;font-size:17px;max-width:440px;margin:0 0 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.meter{position:absolute;z-index:6;transform:translate(-50%,0);color:var(--gold);text-align:center;white-space:nowrap;text-shadow:0 1px 8px #000}
+.meter .bar2{width:160px;height:1px;background:rgba(240,206,148,.2);margin:8px auto 0;position:relative;overflow:hidden}
+.meter .bar2 i{position:absolute;inset:0;background:var(--gold);transform-origin:0 0;transform:scaleX(0)}
+.meter.done .bar2{opacity:0;transition:opacity .8s}
+.hint{position:absolute;z-index:6;right:max(28px,calc((100vw - 1240px)/2 + 28px));bottom:34px;color:var(--mut);display:flex;gap:10px;align-items:center}
+.hint i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.down{position:absolute;z-index:6;left:50%;bottom:22px;transform:translateX(-50%);color:var(--dim);text-decoration:none;text-align:center}
+.down:after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* lamp that follows you down the page */
+.lamp{position:fixed;left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(closest-side,rgba(255,190,120,.10),rgba(255,170,90,.04) 45%,transparent);mix-blend-mode:screen;opacity:0;transition:opacity .8s}
+.lamp.on{opacity:1}
+main>section,main>div{position:relative;z-index:2}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}.rv.d4{transition-delay:.48s}
+
+.sec{padding:120px 0}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:54px}
+.sh h2{font:600 clamp(34px,4vw,56px)/1.02 Cinzel,serif}.sh h2 em{font:italic 500 1.02em "Cormorant Garamond",serif;color:var(--gold)}
+.sh p{color:var(--mut);margin:0;max-width:470px;justify-self:end}
+.num{font:italic 500 26px "Cormorant Garamond",serif;color:var(--gold)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line) 15%,var(--line) 85%,transparent)}
+
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.door{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;text-decoration:none;border:1px solid var(--line);border-radius:3px;background:#0C0806}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.9);transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .8s}
+.door:hover img{transform:scale(1.1);filter:brightness(.86) saturate(1)}
+.door:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,6,4,.95) 8%,rgba(10,6,4,.2) 55%,rgba(10,6,4,.5))}
+.door .in{position:absolute;inset:auto 26px 26px;z-index:2}
+.door h3{font:600 34px/1 Cinzel,serif;margin:6px 0 10px}
+.door p{color:#D2C2A8;margin:0 0 16px;font-size:15px}
+.door .go{color:var(--gold);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+.door .go b{transition:transform .5s}.door:hover .go b{transform:translateX(6px)}
+.door .tl{position:absolute;top:22px;left:26px;z-index:2;color:var(--mut)}
+
+/* exhibition rooms */
+.expo{background:radial-gradient(120% 80% at 50% 0%,#1E140D,var(--bg) 70%)}
+.rooms{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 28px 22px;margin:0 -28px;scrollbar-width:none}
+.rooms::-webkit-scrollbar{display:none}
+.rm{flex:0 0 calc((100% - 4*18px)/5);scroll-snap-align:start;text-decoration:none;display:block}
+.rm .ph{position:relative;aspect-ratio:560/634;overflow:hidden;border-radius:3px;border:1px solid var(--line)}
+.rm img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:brightness(.8)}
+.rm:hover img{transform:scale(1.06);filter:brightness(1)}
+.rm .ph:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 80px rgba(0,0,0,.65);pointer-events:none}
+.rm .lab{display:flex;gap:12px;align-items:baseline;margin-top:14px}
+.rm .lab b{font:600 15px Cinzel;letter-spacing:.06em}
+.rm small{display:block;color:var(--dim);margin-top:3px}
+.expo .walk{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:20px;flex-wrap:wrap}
+.expo .walk p{color:var(--mut);margin:0;max-width:600px}
+
+/* collection */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{text-decoration:none;display:block}
+.card .ph{position:relative;aspect-ratio:4/4.4;overflow:hidden;border-radius:3px;background:#0C0806}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.05)}
+.card .tag{position:absolute;left:14px;top:14px;padding:6px 10px;background:rgba(12,8,6,.72);backdrop-filter:blur(6px);border-radius:2px;color:var(--gold);font-size:10px}
+.card .meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.card h3{font:600 20px Cinzel;letter-spacing:.03em}
+.card .no{color:var(--gold)}.card .no.e{color:var(--ember)}
+.card p{color:var(--mut);margin:6px 0 0;font-size:14px}
+.card.wide{grid-column:span 2}.card.wide .ph{aspect-ratio:auto;height:calc(100% - 78px)}
+
+/* laser */
+.laser{background:linear-gradient(180deg,var(--bg),#160D08 40%,var(--bg))}
+.lb{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.lb h2{font:600 clamp(36px,4.4vw,60px)/1 Cinzel,serif;margin:14px 0 22px}.lb h2 em{font:italic 500 1em "Cormorant Garamond",serif;color:var(--ember)}
+.lb p{color:var(--mut);max-width:440px}
+.ember{color:var(--ember)}
+.burn{position:relative;justify-self:center}
+.burn canvas{width:min(500px,80vw);aspect-ratio:1;border-radius:50%;display:block;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 1px rgba(255,200,150,.08)}
+.burn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.burn .lbls{display:flex;justify-content:space-between;margin-top:18px;color:var(--dim)}
+
+/* tools */
+.tg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:22px}
+.tool{border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#140D09;display:flex;flex-direction:column}
+.tool img{aspect-ratio:2/1;object-fit:cover;width:100%;filter:saturate(.9)}
+.tool .b{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tool h3{font:600 24px Cinzel;letter-spacing:.04em}
+.tool p{color:var(--mut);margin:0;font-size:15px}
+.st{color:var(--gold)}.st.soon{color:var(--dim)}
+.tool .btn{margin-top:auto;align-self:flex-start}
+
+/* note */
+.note{display:grid;grid-template-columns:260px 1fr;gap:50px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:50px 0}
+.note h3{font:italic 500 28px/1.1 "Cormorant Garamond",serif;color:var(--gold)}
+.note p{color:var(--mut);margin:0;font-size:14.5px;max-width:760px}
+
+/* houses + footer */
+.houses{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:80px}
+.houses a{display:flex;justify-content:space-between;align-items:center;padding:30px 32px;border:1px solid var(--line);border-radius:3px;text-decoration:none;transition:border-color .4s,background .4s}
+.houses a:hover{border-color:rgba(240,206,148,.5);background:rgba(240,206,148,.04)}
+.houses b{font:600 22px Cinzel;letter-spacing:.04em}.houses span{color:var(--dim)}
+footer{border-top:1px solid var(--line);margin-top:120px;padding:60px 0 40px;position:relative;z-index:2}
+.ft{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+.ft h4{font:500 11px "JetBrains Mono";letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+.ft a{display:block;text-decoration:none;color:var(--mut);margin-bottom:8px;font-size:14px}.ft a:hover{color:var(--gold)}
+.ft .say{font:italic 500 24px/1.25 "Cormorant Garamond",serif;color:var(--ink);max-width:320px;margin:18px 0 0}
+.legal{display:flex;justify-content:space-between;color:var(--dim);margin-top:50px;font-size:12px}
+
+@media (max-width:900px){
+ nav.main{display:none}
+ .hero .veil{background:linear-gradient(0deg,rgba(11,7,5,.97) 0%,rgba(11,7,5,.85) 34%,rgba(11,7,5,0) 60%)}
+ .hero .copy{top:auto;bottom:34px;transform:none;width:auto;right:24px;left:24px}
+ .hero h1{font-size:clamp(42px,13vw,64px);margin:14px 0 12px}
+ .hero p.lede{font-size:15px;margin-bottom:22px}
+ .hint{display:none}.down{display:none}.meter{display:none}
+ .sh{grid-template-columns:1fr;gap:16px}.sh p{justify-self:start}
+ .doors,.grid,.tg,.lb,.note,.houses{grid-template-columns:1fr}
+ .door{aspect-ratio:4/3.4}
+ .card.wide{grid-column:auto}.card.wide .ph{aspect-ratio:4/4.4;height:auto}
+ .rm{flex:0 0 68%}
+ .ft{grid-template-columns:1fr 1fr}
+ .sec{padding:84px 0}
+ .lb{gap:36px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.down:after{animation:none}}
+
+/* carve your name */
+.carve{background:radial-gradient(90% 70% at 50% 30%,#22160E,var(--bg) 72%)}
+.cv-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:44px;align-items:start}
+.stage{position:relative;border-radius:6px;cursor:crosshair;touch-action:pan-y;background:radial-gradient(70% 80% at 50% 40%,#2A1B11,#100A07)}
+.stage canvas.rl,.stage canvas.ov{display:block;width:100%;height:auto;aspect-ratio:1000/440}
+.stage canvas.ov{position:absolute;inset:0;mix-blend-mode:screen;opacity:0;transition:opacity .6s;pointer-events:none}
+.stage .orb{opacity:1}
+.carve .meter{display:block;position:static;transform:none;text-align:left;white-space:normal;margin-top:12px;color:var(--gold);font-size:11.5px}
+canvas.xs{display:block;width:100%;height:92px;margin-top:10px;border-top:1px solid var(--line)}
+.ctl{display:flex;flex-direction:column;gap:22px}
+.ctl label span,.ctl .grp>span{display:block;color:var(--mut);margin-bottom:9px;font-size:11.5px}
+.ctl input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(240,206,148,.5);color:var(--ink);font:600 30px/1.3 Cinzel,serif;padding:4px 0 8px;outline:none;letter-spacing:.04em}
+.ctl input:focus{border-color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(242,231,213,.28);background:transparent;color:var(--ink);font:500 12.5px Manrope;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .25s,background .25s}
+.chips button:hover{border-color:var(--gold)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#16100B;border-color:var(--ink)}
+.chips i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.bitnote{color:#D9C9AF;font-size:14.5px;min-height:44px;margin:0}.bitnote b{color:#FF8A4C}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.carve .buy{margin-top:46px;display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:26px;flex-wrap:wrap}
+.carve .buy p{margin:0;color:var(--mut);max-width:620px}.carve .buy p b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.cv-grid{grid-template-columns:1fr;gap:26px}.ctl input{font-size:26px}}
+</style></head>
+<body>
+<script>/* arriving through a door: hold the picture the visitor was flying towards until this page is drawn */
+try{const v=JSON.parse(sessionStorage.getItem('lk_door')||'null');if(v){sessionStorage.removeItem('lk_door');window.__door=v.s||'';const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;pointer-events:none;transition:opacity .7s ease;background:#0B0705 center/cover no-repeat'+(v.img?` url("${v.img}")`:'');document.body.appendChild(d);addEventListener('load',()=>setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),800);},v.img?450:150));}}catch(e){}</script>
+<div class="lamp" aria-hidden="true"></div>
+<header id="hdr"><div class="wrap bar">
+ <a class="brand" href="/"><span class="seal">L</span><b>LARKLOCK</b><span class="mono">Studio</span></a>
+ <nav class="main" aria-label="Main"><a href="/studio/exhibition/">Exhibition</a><a href="#collection">Reliefs</a><a href="#laser">Laser</a><a href="#tools">Add-ons</a><a href="/shop/">Everything</a></nav>
+ <a class="shop" href="https://larklock.etsy.com">Etsy shop ↗</a>
+</div></header>
+
+<main>
+<section class="hero" id="hero" aria-label="Holy Family relief, carved and lit live">
+ <div class="room" id="room"><img src="/media/plates/PW_kaplica_v.webp" alt=""><video src="/media/plates/PW_kaplica_v.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+ <canvas class="rl" id="rl" aria-label="Holy Family relief in walnut, lit live from its height map"></canvas>
+ <div class="veil"></div>
+ <div class="orb" id="orb"></div>
+ <div class="meter mono" id="meter"><span id="mt">Cutting · ⅛ in ball nose</span><div class="bar2"><i id="mb"></i></div></div>
+ <div class="copy">
+  <span class="mono kick">Studio for carvers &amp; makers</span>
+  <h1>Carved<em>by light.</em></h1>
+  <p class="lede">CNC relief files, laser files and the Blender add-ons we build them with. Every carving on this site is lit live from the height map you download.</p>
+  <div class="cta"><a class="btn solid" href="/studio/exhibition/">Enter the exhibition</a><a class="btn line" href="#carve">Carve your name</a></div>
+ </div>
+ <div class="hint mono" id="hint"><i></i><span>Move the light</span></div>
+ <a class="down mono" href="#doors">Scroll</a>
+</section>
+
+
+<section class="sec carve" id="carve" aria-label="Carve your name"><div class="wrap">
+ <div class="sh rv"><h2>Carve<br><em>your name</em></h2><p>Type a name and the router cuts it out of walnut: roughing, a ball-nose finish, oil. Then pick your bit and see the wood it can’t reach, the check Carvable runs before you cut.</p></div>
+ <div class="cv-grid">
+  <div><div class="stage" aria-label="Your name carved in wood, lit by a lamp you can move"><canvas class="rl"></canvas><canvas class="ov" aria-hidden="true"></canvas><div class="orb" aria-hidden="true"></div></div>
+   <div class="meter mono" aria-live="polite"></div><canvas class="xs" aria-hidden="true"></canvas></div>
+  <div class="ctl">
+   <label><span class="mono">Your text</span><input name="nm" maxlength="14" placeholder="Your name" autocomplete="off" spellcheck="false" aria-label="Text to carve"></label>
+   <div class="grp"><span class="mono">Router bit · ball nose</span><div class="chips"><button data-bit="off">No check</button><button data-bit="1/16">1/16″</button><button data-bit="1/8">1/8″</button><button data-bit="1/4">1/4″</button></div></div>
+   <p class="bitnote" aria-live="polite">Pick a bit to see what it can reach.</p>
+   <div class="grp"><span class="mono">Wood</span><div class="chips"><button data-wood="Walnut"><i style="background:#6E4B36"></i>Walnut</button><button data-wood="Oak"><i style="background:#94703F"></i>Oak</button><button data-wood="Cherry"><i style="background:#8E4A2C"></i>Cherry</button><button data-wood="Maple"><i style="background:#C29E6A"></i>Maple</button></div></div>
+   <div class="grp"><span class="mono">Depth</span><div class="chips"><button data-depth="0.25">¼″</button><button data-depth="0.375">⅜″</button><button data-depth="0.5">½″</button></div></div>
+   <div class="acts"><button class="btn line" data-act="save" type="button">Save image</button><button class="btn line" data-act="share" type="button">Share link</button></div>
+  </div>
+ </div>
+ <div class="buy rv"><p><b>Carvable turns any artwork into a relief like this. Here it’s your name.</b> The preview is drawn in your browser; the add-on builds the exact relief in Blender, with millimetre sizes, draft angles and its own tool check, and exports STL and a 16-bit height map.</p><a class="btn solid" href="https://superhivemarket.com/products/carvable">Get Carvable on Superhive →</a></div>
+</div></section>
+
+<section class="sec" id="doors"><div class="wrap">
+ <div class="sh rv"><h2>Three rooms,<br><em>one workshop</em></h2><p>Relief files for CNC routers, engraving files for diode, CO₂ and fiber lasers, and the Blender tools behind them.</p></div>
+ <div class="doors">
+  <a class="door rv" href="#collection"><img src="/media/d9_04_chapel_w.jpg" alt="Holy Family walnut relief in a chapel niche" loading="lazy"><span class="tl num">I</span><div class="in"><span class="mono st">CNC reliefs</span><h3>Reliefs</h3><p>STL in two depths, a 16-bit height map and the cut outline.</p><div class="go mono"><span>8 pieces</span><b>→</b></div></div></a>
+  <a class="door rv d1" href="/laser/"><img src="/media/card_laser_12.jpg" alt="Twelve Christmas coasters engraved in maple" loading="lazy"><span class="tl num">II</span><div class="in"><span class="mono ember">Laser files</span><h3>Laser</h3><p>Cutting boards with a name ribbon, coasters and ornaments, one pass.</p><div class="go mono"><span>Burn your name</span><b>→</b></div></div></a>
+  <a class="door rv d2" href="#tools"><img src="/media/carvable_01.jpg" alt="Carvable add-on turning an image into a relief" loading="lazy"><span class="tl num">III</span><div class="in"><span class="mono st">Blender add-ons</span><h3>Add-ons</h3><p>Carvable, Framekeeper and Stairwright, for Blender 4.5 LTS and up.</p><div class="go mono"><span>3 tools</span><b>→</b></div></div></a>
+ </div>
+</div></section>
+
+<section class="sec expo" id="expo"><div class="wrap">
+ <div class="sh rv"><h2>The exhibition,<br><em>five rooms</em></h2><p>Scroll and each piece is cut from the blank, oiled and hung in its own room. Hold the lamp, turn the carving, read how it was made.</p></div>
+ <div class="rooms">
+  <a class="rm rv" href="/studio/exhibition/"><div class="ph"><img src="/media/home/room1.webp" alt="Room I, Holy Family in a chapel niche" loading="lazy"></div><div class="lab"><span class="num">I</span><div><b>Holy Family</b><small class="mono">The chapel</small></div></div></a>
+  <a class="rm rv d1" href="/studio/exhibition/"><div class="ph"><img src="/media/home/room2.webp" alt="Room II, Rococo Nativity in a gilded frame" loading="lazy"></div><div class="lab"><span class="num">II</span><div><b>Rococo Nativity</b><small class="mono">The salon</small></div></div></a>
+  <a class="rm rv d2" href="/studio/exhibition/"><div class="ph"><img src="/media/home/room3.webp" alt="Room III, Santa coaster on a laser bed" loading="lazy"></div><div class="lab"><span class="num">III</span><div><b>Laser coasters</b><small class="mono">The laser bed</small></div></div></a>
+  <a class="rm rv d3" href="/studio/exhibition/"><div class="ph"><img src="/media/home/room4.webp" alt="Room IV, Carvable relief on a desk" loading="lazy"></div><div class="lab"><span class="num">IV</span><div><b>Carvable</b><small class="mono">The desk</small></div></div></a>
+  <a class="rm rv d4" href="/studio/exhibition/"><div class="ph"><img src="/media/home/room5.webp" alt="Room V, the collection on a gallery wall" loading="lazy"></div><div class="lab"><span class="num">V</span><div><b>Carved by light</b><small class="mono">The gallery</small></div></div></a>
+ </div>
+ <div class="walk rv"><p>About two minutes, best on a computer, works on a phone.</p><a class="btn solid" href="/studio/exhibition/">Walk through the exhibition →</a></div>
+</div></section>
+
+<section class="sec" id="collection"><div class="wrap">
+ <div class="sh rv"><h2>The<br><em>collection</em></h2><p>Each piece is numbered like an object in a museum catalogue, with its size, depth and files on the label.</p></div>
+ <div class="grid">
+  <a class="card rv" href="/shop/holy-family-nativity/"><div class="ph"><img src="/media/card_d9.jpg" alt="Holy Family carved walnut relief on travertine" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Holy Family Nativity</h3><span class="mono no">R · 09</span></div><p>Arched panel · 9.1 × 12.2 in · STL + height map</p></a>
+  <a class="card rv d1" href="/shop/rococo-nativity/"><div class="ph"><img src="/media/card_a3.jpg" alt="Rococo Nativity carved walnut relief on travertine" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Rococo Nativity</h3><span class="mono no">R · 03</span></div><p>Shaped frame · 14.4 × 24 in · STL + height map</p></a>
+  <a class="card rv d2" href="/shop/forest-wolf/"><div class="ph"><img src="/media/card_w1.webp" alt="Forest Wolf, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Forest Wolf</h3><span class="mono no">R · 01</span></div><p>Arched panel · 8.6 × 12 in · STL + height map</p></a>
+  <a class="card rv" href="/shop/angel-of-light/"><div class="ph"><img src="/media/card_d10.webp" alt="Angel of Light, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Angel of Light</h3><span class="mono no">R · 10</span></div><p>Pointed arch · 8.9 × 11.6 in · STL + height map</p></a>
+  <a class="card rv d1" href="/shop/praying-hands-cross/"><div class="ph"><img src="/media/card_d8.webp" alt="Praying Hands Cross, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Praying Hands Cross</h3><span class="mono no">R · 08</span></div><p>Cross · 8.1 × 12 in · STL + height map</p></a>
+  <a class="card rv d2" href="/shop/risen-christ-cross/"><div class="ph"><img src="/media/card_k6.webp" alt="Risen Christ Cross, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Risen Christ Cross</h3><span class="mono no">R · 06</span></div><p>Cross · 8.7 × 12 in · STL + height map</p></a>
+  <a class="card rv" href="/shop/risen-christ-lily-cross/"><div class="ph"><img src="/media/card_k7.webp" alt="Risen Christ Lily Cross, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Risen Christ Lily Cross</h3><span class="mono no">R · 07</span></div><p>Cross · 8.6 × 12 in · STL + height map</p></a>
+  <a class="card rv d1" href="/shop/christmas-ornament-set/"><div class="ph"><img src="/media/card_ok.webp" alt="Christmas Ornament Set, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Christmas Ornament Set</h3><span class="mono no">R · 11</span></div><p>Set of six · six rounds, about 3.7 in · STL + height map</p></a>
+  <a class="card rv d2" href="/laser/"><div class="ph"><img src="/media/card_laser_12.jpg" alt="Twelve Christmas coaster designs engraved in maple" loading="lazy"><span class="tag mono">Laser</span></div><div class="meta"><h3>Laser files</h3><span class="mono no e">L · 01–33</span></div><p>Boards, coins, coasters and ornaments</p></a>
+ </div>
+</div></section>
+
+<section class="sec laser" id="laser"><div class="wrap lb">
+ <div class="rv"><span class="mono ember">Laser files</span><h2>From file<br><em>to burn</em></h2>
+  <p>Drag across the coaster. On the left, the one-pass file you download. On the right, the same file simulated as a single pass on maple.</p>
+  <p class="mono" style="font-size:10px;color:var(--dim)">Simulation from the included file · not a photo</p>
+  <a class="btn line" href="/laser/" style="margin-top:14px">Burn your name on a board →</a></div>
+ <div class="burn rv d1" data-file="/media/laser_santa_file.webp"><canvas aria-label="Laser file compared with a simulated burn on maple"></canvas><input type="range" min="0" max="100" value="46" aria-label="Compare file and simulated burn"><div class="lbls mono"><span>File</span><span>Burn · maple</span></div></div>
+</div></section>
+
+<section class="sec" id="tools"><div class="wrap">
+ <div class="sh rv"><h2>Tools we<br><em>carve with</em></h2><p>Small, exact Blender add-ons, tested on every current Blender LTS and working fully offline.</p></div>
+ <div class="tg">
+  <article class="tool rv"><img src="/media/carvable_01.jpg" alt="Carvable turns an image into a relief" loading="lazy"><div class="b"><span class="mono st">On sale · Superhive</span><h3>Carvable</h3><p>An image or height map becomes an exact bas-relief for CNC carving and 3D printing: sizes in millimetres, draft angles for tapered bits, and a check of what your router bit can really carve.</p><a class="btn line" href="https://superhivemarket.com/products/carvable">Get it on Superhive →</a></div></article>
+  <article class="tool rv d1"><img src="/media/fk_01.jpg" alt="Framekeeper keeps the product framed in every format" loading="lazy"><div class="b"><span class="mono st soon">Coming January 2027</span><h3>Framekeeper</h3><p>Camera moves that keep the product framed in 9:16, 4:5, 1:1 and 16:9.</p></div></article>
+  <article class="tool rv d2"><img src="/media/sw_03.jpg" alt="Stairwright stair styles" loading="lazy"><div class="b"><span class="mono st soon">Coming after Framekeeper</span><h3>Stairwright</h3><p>Stairs and railings measured against building rules, in six styles.</p></div></article>
+ </div>
+ <div class="note rv" style="margin-top:90px"><h3>How our add-ons are made</h3><p>The code is written with an AI coding assistant (Claude by Anthropic), working to specifications written and approved by Larklock. Larklock chooses what to build and for whom, sets the goals and limits, reviews the results and makes the product decisions. Every feature is covered by automated tests on Blender 4.5, 5.0, 5.1 and 5.2. The add-ons themselves contain no AI and work offline.</p></div>
+ <div class="houses rv"><a href="/#printables"><div><span class="mono">Another house</span><br><b>Printables by Larklock</b></div><span>→</span></a><a href="/"><div><span class="mono">All houses</span><br><b>larklock.com</b></div><span>→</span></a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="ft">
+  <div><a class="brand" href="/"><span class="seal">L</span><b>LARKLOCK</b></a><p class="say">Files to carve and engrave, lit by the light you hold.</p></div>
+  <div><h4>Shop</h4><a href="#collection">Relief files</a><a href="/laser/">Laser files</a><a href="https://larklock.etsy.com">Etsy shop ↗</a></div>
+  <div><h4>Add-ons</h4><a href="/shop/carvable/">Carvable</a><a href="/shop/framekeeper/">Framekeeper</a><a href="/shop/stairwright/">Stairwright</a><a href="https://blender.larklock.com/">All about the add-ons ↗</a></div>
+  <div><h4>Studio</h4><a href="/studio/exhibition/">The exhibition</a><a href="mailto:hello@larklock.com">hello@larklock.com</a><a href="/#printables">Printables</a></div>
+ </div>
+ <div class="legal mono"><span>© 2026 Larklock</span><span>larklock.com</span></div>
+</div></footer>
+<script src="/js/relight2.js?v=7dbbbb4c"></script><script src="/js/burn.js?v=583620d8"></script><script src="/js/home.js?v=7cd5ec94"></script><script src="/js/save.js?v=ae750d5d"></script><script src="/js/carve.js?v=2d96bd06"></script>
+</body></html>

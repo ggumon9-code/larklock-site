@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://larklock.com/sitemap.xml
