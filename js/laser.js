@@ -42,7 +42,8 @@ function draw(now){const p=clamp((now-run.t0)/run.T,0,1),y=run.y0+(run.y1-run.y0
   say(p);return true;}
 function say(p){bar.style.transform=`scaleX(${p})`;const t=p<1?`${run.only?'Engraving the ribbon':'One pass · line by line'} · ${Math.floor(p*20)*5}%`:`${D[st.m].t} on ${st.mat} · ${(8).toFixed(0)} × ${(8*H/W).toFixed(1)} in`;if(lst.textContent!==t)lst.textContent=t;}
 $('#mot').innerHTML=Object.entries(D).slice(0,8).map(([k,v])=>`<button data-m="${k}">${v.t}</button>`).join('');
-$('#shelf').innerHTML=Object.entries(D).map(([k,v])=>`<a class="bd" href="https://larklock.etsy.com/listing/${v.id}"><div class="ph"><img src="${M+k}_maple.webp" alt="${v.t} cutting board, simulated laser engraving on maple" loading="lazy" width="640" height="${v.h}"></div><b>${v.t}</b><span>Laser file · maple &amp; slate ↗</span></a>`).join('');
+const LKPAGE=id=>{const p=(window.CAT||[]).find(p=>p.e==id);return p?'/shop/'+p.k+'/':'/shop/#d-laser';};
+$('#shelf').innerHTML=Object.entries(D).map(([k,v])=>`<a class="bd" href="${LKPAGE(v.id)}"><div class="ph"><img src="${M+k}_maple.webp" alt="${v.t} cutting board, simulated laser engraving on maple" loading="lazy" width="640" height="${v.h}"></div><b>${v.t}</b><span>Laser file · maple &amp; slate →</span></a>`).join('');
 if(!Object.keys(D).slice(0,8).includes(st.m))st.m='deer';
 $$('[data-m]').forEach(b=>b.onclick=()=>{st.m=b.dataset.m;burn();show();});$$('[data-mat]').forEach(b=>b.onclick=()=>{st.mat=b.dataset.mat;burn();show();});
 $('[data-act=again]').onclick=()=>{burn();show();};

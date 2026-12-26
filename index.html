@@ -84,9 +84,9 @@ nav.main{display:flex;gap:32px}nav.main a{color:var(--mut);transition:color .3s}
 .it img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .it:hover img{transform:scale(1.05)}
 .it h4{margin:14px 0 2px;font:600 17px Cinzel;letter-spacing:.02em}
-.it p{margin:0;color:var(--mut);font-size:14px}
+.it p{margin:0;color:var(--mut);font-size:15px}
 .dark{background:#140D09;color:#F2E7D5;margin-top:96px;padding:80px 0 90px}
-.dark .shelf{padding-top:0}.dark .sh{border-color:rgba(255,226,180,.14)}.dark .sh .r,.dark .it p{color:#B9A68A}.dark .sh .all{color:#F2E7D5}.dark .sh h3 em{color:#F0CE94}.dark .it .ph{background:#0C0806}
+.dark .shelf{padding-top:0}.dark .shelf.two{padding-top:76px}.row.three{grid-auto-columns:calc((100% - 2*20px)/3)}.dark .sh{border-color:rgba(255,226,180,.14)}.dark .sh .r,.dark .it p{color:#B9A68A}.dark .sh .all{color:#F2E7D5}.dark .sh h3 em{color:#F0CE94}.dark .it .ph{background:#0C0806}
 .nav2{display:flex;gap:8px}
 .nav2 button{width:40px;height:40px;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;font-size:16px;opacity:.7}.nav2 button:hover{opacity:1}
 
@@ -109,7 +109,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:50px 0 40px}
  .trip{flex-direction:column;height:auto;min-height:0;gap:12px}
  .wing{flex:none;height:62vh;min-height:420px}
  .trip:not(.open) .wing.l,.trip:not(.open) .wing.r{transform:translateY(30px)}
- .row{grid-auto-columns:76%}
+ .row,.row.three{grid-auto-columns:76%}
  .note{grid-template-columns:1fr;gap:28px;padding-top:70px}
  .ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}
  .sh{flex-direction:column;align-items:flex-start}.nav2{display:none}
@@ -204,7 +204,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:50px 0 40px}
  </section>
 
  <section class="trip" id="trip" aria-label="The four houses">
-  <a class="wing st l" href="/studio/" data-imgs="/media/d9_04_chapel_w.jpg|/media/card_a3.jpg|/media/card_d9.jpg">
+  <a class="wing st l" href="/studio/" data-imgs="/media/tile_gallery.webp|/media/card_a3.jpg|/media/card_d9.jpg">
    <div class="tags mono"><span>Blender add-ons</span><span>CNC reliefs</span></div>
    <div class="in"><span class="num accent">I</span><h2>Studio</h2><p>Relief files for CNC routers and the Blender add-ons we build them with.</p><div class="go mono"><span class="accent">Enter the studio</span><b>→</b></div></div></a>
   <a class="wing lz c" href="/laser/" data-imgs="/media/laser/door_deer.webp|/media/card_laser_12.jpg|/media/laser/door_cow.webp">
@@ -218,7 +218,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:50px 0 40px}
    <div class="in"><span class="num accent">IV</span><h2>Printables</h2><p>Planners, trackers and learning pages, fillable or ready to print, checked page by page.</p><div class="go mono"><span class="accent">See the printables</span><b>→</b></div></div></a>
  </section>
 
- <a class="tryit evy rv" href="/shop/"><span class="tx"><span class="mono">All 190 things we make</span><b>Try it on. <em>Then buy it.</em></b><span>Write a name on an invitation, fill in a planner page, color a picture, turn a carving under a lamp.</span><span class="go2">Open the whole shop →</span></span><img src="/media/shop_strip.webp" alt="Pages, boards and invitations with the name Emma on them" loading="lazy"></a>
+ <a class="tryit evy rv" href="/shop/"><span class="tx"><span class="mono">All 191 things we make</span><b>Try it on. <em>Then buy it.</em></b><span>Write a name on an invitation, fill in a planner page, color a picture, turn a carving under a lamp.</span><span class="go2">Open the whole shop →</span></span><img src="/media/shop_strip.webp" alt="Pages, boards and invitations with the name Emma on them" loading="lazy"></a>
  <section class="table" id="table" aria-label="Try a party game">
   <div class="tb">
    <div class="tctl rv">
@@ -234,16 +234,16 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:50px 0 40px}
   </div>
  </section>
  <section class="shelf" id="games">
-  <div class="sh rv"><h3>Party <em>games</em></h3><div class="r"><span class="mono">5 × 7 in cards · print at home</span><div class="nav2" data-for="rg"><button aria-label="Back">←</button><button aria-label="More">→</button></div><a class="all mono" href="/shop/#d-games">See them all →</a></div></div>
+  <div class="sh rv"><h3>Party <em>games</em></h3><div class="r"><span class="mono">5 × 7 in cards · print at home</span><div class="nav2" data-for="rg"><button aria-label="Back">←</button><button aria-label="More">→</button></div><a class="all mono" href="/shop/#d-games">See all 36 →</a></div></div>
   <div class="row rv" id="rg">
-   <a class="it" href="https://larklock.etsy.com/listing/4630926769"><div class="ph"><img src="/media/lk/G01.webp" alt="Bachelorette party games on pink satin" loading="lazy"></div><h4>Bachelorette Party</h4><p>24 games and 30 different bingo cards</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4630928867"><div class="ph"><img src="/media/lk/G02.webp" alt="Baby shower games with knitted booties" loading="lazy"></div><h4>Baby Shower</h4><p>20 games and 30 gift bingo cards</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4631282264"><div class="ph"><img src="/media/lk/G03.webp" alt="Bridal shower games with hydrangea and tea" loading="lazy"></div><h4>Bridal Shower</h4><p>17 games and 30 gift bingo cards</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4631278153"><div class="ph"><img src="/media/lk/G05.webp" alt="New Year's Eve party games with clock and confetti" loading="lazy"></div><h4>New Year’s Eve</h4><p>15 games and 30 bingo cards</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4633632528"><div class="ph"><img src="/media/lk/K24.webp" alt="Bachelorette scavenger hunt cards" loading="lazy"></div><h4>Night-Out Hunt</h4><p>Six scavenger hunts for the bride’s crew</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4631284024"><div class="ph"><img src="/media/lk/G04.webp" alt="Retirement party games with compass and map" loading="lazy"></div><h4>Retirement Party</h4><p>16 games and 30 bingo cards</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4633613821"><div class="ph"><img src="/media/lk/K22.webp" alt="Twin baby shower games" loading="lazy"></div><h4>Twin Baby Shower</h4><p>14 games and 30 gift bingo cards</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4633558908"><div class="ph"><img src="/media/lk/K17.webp" alt="Escape room birthday invitation with padlock and keys" loading="lazy"></div><h4>Escape Room Invitation</h4><p>A secret code on the back of the card</p></a>
+   <a class="it" href="/shop/bachelorette-party-games/"><div class="ph"><img src="/media/lk/G01.webp" alt="Bachelorette party games on pink satin" loading="lazy"></div><h4>Bachelorette Party</h4><p>24 games and 30 different bingo cards</p></a>
+   <a class="it" href="/shop/baby-shower-games/"><div class="ph"><img src="/media/lk/G02.webp" alt="Baby shower games with knitted booties" loading="lazy"></div><h4>Baby Shower</h4><p>20 games and 30 gift bingo cards</p></a>
+   <a class="it" href="/shop/bridal-shower-games/"><div class="ph"><img src="/media/lk/G03.webp" alt="Bridal shower games with hydrangea and tea" loading="lazy"></div><h4>Bridal Shower</h4><p>17 games and 30 gift bingo cards</p></a>
+   <a class="it" href="/shop/new-years-eve-games/"><div class="ph"><img src="/media/lk/G05.webp" alt="New Year's Eve party games with clock and confetti" loading="lazy"></div><h4>New Year’s Eve</h4><p>15 games and 30 bingo cards</p></a>
+   <a class="it" href="/shop/bachelorette-scavenger-hunt/"><div class="ph"><img src="/media/lk/K24.webp" alt="Bachelorette scavenger hunt cards" loading="lazy"></div><h4>Night-Out Hunt</h4><p>Six scavenger hunts for the bride’s crew</p></a>
+   <a class="it" href="/shop/retirement-party-games/"><div class="ph"><img src="/media/lk/G04.webp" alt="Retirement party games with compass and map" loading="lazy"></div><h4>Retirement Party</h4><p>16 games and 30 bingo cards</p></a>
+   <a class="it" href="/shop/twin-baby-shower-games/"><div class="ph"><img src="/media/lk/K22.webp" alt="Twin baby shower games" loading="lazy"></div><h4>Twin Baby Shower</h4><p>14 games and 30 gift bingo cards</p></a>
+   <a class="it" href="/shop/escape-room-birthday-invitation/"><div class="ph"><img src="/media/lk/K17.webp" alt="Escape room birthday invitation with padlock and keys" loading="lazy"></div><h4>Escape Room Invitation</h4><p>A secret code on the back of the card</p></a>
   </div>
  </section>
 
@@ -251,26 +251,48 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:50px 0 40px}
   <div class="sh rv"><h3>Printables &amp; <em>planners</em></h3><div class="r"><span class="mono">Fillable PDF · Excel · Google Sheets</span><div class="nav2" data-for="rp"><button aria-label="Back">←</button><button aria-label="More">→</button></div><a class="all mono" href="/shop/">See everything →</a></div></div>
   <a class="tryit rv" href="/sheets/"><span class="tx"><span class="mono">Sixteen spreadsheets</span><b>Try a budget <em>before you buy it</em></b><span>Type your own numbers into a live copy. Drag the finish line and see the debt-free month move.</span><span class="go2">Open the live sheets →</span></span><img src="/media/sheets/strip.webp" alt="Live debt planner with a chart and a draggable finish line" loading="lazy" width="1100" height="620"></a>
   <div class="row rv" id="rp">
-   <a class="it" href="https://larklock.etsy.com/listing/4630633304"><div class="ph"><img src="/media/lk/D01.webp" alt="Homeschool planner on an oak desk" loading="lazy"></div><h4>Homeschool Planner</h4><p>2026–27 school year · 151 pages</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4629773551"><div class="ph"><img src="/media/lk/W06.webp" alt="Wedding budget planner on a clipboard" loading="lazy"></div><h4>Wedding Budget</h4><p>Fillable planner · 15 pages</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4633117616"><div class="ph"><img src="/media/lk/K04.webp" alt="Visual schedule cards for kids" loading="lazy"></div><h4>Visual Schedule</h4><p>130 picture cards for a child’s day</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4630624109"><div class="ph"><img src="/media/lk/D02.webp" alt="Sight words practice book" loading="lazy"></div><h4>Sight Words</h4><p>234 words · 272 pages</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4630840701"><div class="ph"><img src="/media/lk/V02.webp" alt="Open when letters with envelopes" loading="lazy"></div><h4>Open When Letters</h4><p>40 letters to write and seal</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4632856270"><div class="ph"><img src="/media/lk/K01.webp" alt="Nurse report sheet on a clipboard with stethoscope" loading="lazy"></div><h4>Nurse Report Sheet</h4><p>Four patients on one page · fillable</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4633065700"><div class="ph"><img src="/media/lk/K02.webp" alt="Vacation rental welcome book" loading="lazy"></div><h4>Welcome Book</h4><p>For holiday rentals · 19 pages</p></a>
-   <a class="it" href="https://larklock.etsy.com/listing/4633584013"><div class="ph"><img src="/media/lk/K15.webp" alt="Unicorn coloring page" loading="lazy"></div><h4>Unicorn Coloring</h4><p>20 pages in two levels</p></a>
+   <a class="it" href="/shop/homeschool-planner-2026-2027/"><div class="ph"><img src="/media/lk/D01.webp" alt="Homeschool planner on an oak desk" loading="lazy"></div><h4>Homeschool Planner</h4><p>2026–27 school year · 151 pages</p></a>
+   <a class="it" href="/shop/wedding-budget-on-paper/"><div class="ph"><img src="/media/lk/W06.webp" alt="Wedding budget planner on a clipboard" loading="lazy"></div><h4>Wedding Budget</h4><p>Fillable planner · 15 pages</p></a>
+   <a class="it" href="/shop/visual-schedule-for-kids/"><div class="ph"><img src="/media/lk/K04.webp" alt="Visual schedule cards for kids" loading="lazy"></div><h4>Visual Schedule</h4><p>130 picture cards for a child’s day</p></a>
+   <a class="it" href="/shop/sight-words-worksheets/"><div class="ph"><img src="/media/lk/D02.webp" alt="Sight words practice book" loading="lazy"></div><h4>Sight Words</h4><p>234 words · 272 pages</p></a>
+   <a class="it" href="/shop/open-when-letters/"><div class="ph"><img src="/media/lk/V02.webp" alt="Open when letters with envelopes" loading="lazy"></div><h4>Open When Letters</h4><p>40 letters to write and seal</p></a>
+   <a class="it" href="/shop/nurse-report-sheet/"><div class="ph"><img src="/media/lk/K01.webp" alt="Nurse report sheet on a clipboard with stethoscope" loading="lazy"></div><h4>Nurse Report Sheet</h4><p>Four patients on one page · fillable</p></a>
+   <a class="it" href="/shop/vacation-rental-welcome-book/"><div class="ph"><img src="/media/lk/K02.webp" alt="Vacation rental welcome book" loading="lazy"></div><h4>Welcome Book</h4><p>For holiday rentals · 19 pages</p></a>
+   <a class="it" href="/shop/unicorn-coloring-pages/"><div class="ph"><img src="/media/lk/K15.webp" alt="Unicorn coloring page" loading="lazy"></div><h4>Unicorn Coloring</h4><p>20 pages in two levels</p></a>
   </div>
  </section>
 </main>
 
-<section class="dark"><div class="wrap shelf">
- <div class="sh rv"><h3>From the <em>studio</em></h3><div class="r"><span class="mono">CNC · laser · Blender</span><a class="all mono" href="/studio/">Enter the studio →</a></div></div>
- <div class="row rv">
-  <a class="it" href="/shop/holy-family-nativity/"><div class="ph"><img src="/media/card_d9.jpg" alt="Holy Family carved walnut relief" loading="lazy"></div><h4>Holy Family</h4><p>CNC relief · 9 × 12 in</p></a>
-  <a class="it" href="/shop/rococo-nativity/"><div class="ph"><img src="/media/card_a3.jpg" alt="Rococo Nativity carved walnut relief" loading="lazy"></div><h4>Rococo Nativity</h4><p>CNC relief · 14.4 × 24 in</p></a>
-  <a class="it" href="/shop/christmas-coasters-set-of-12/"><div class="ph"><img src="/media/card_laser_12.jpg" alt="Twelve engraved Christmas coasters" loading="lazy"></div><h4>Christmas Coasters</h4><p>Laser files · 12 designs</p></a>
-  <a class="it" href="/shop/carvable/"><div class="ph"><img src="/media/carvable_01.jpg" alt="Carvable add-on for Blender" loading="lazy"></div><h4>Carvable</h4><p>Blender add-on · image to relief</p></a>
- </div>
+<section class="dark"><div class="wrap">
+ <div class="shelf"><div class="sh rv"><h3>Reliefs <em>to carve</em></h3><div class="r"><span class="mono">STL + height map for a CNC router</span><div class="nav2" data-for="rr"><button aria-label="Back">←</button><button aria-label="More">→</button></div><a class="all mono" href="/studio/exhibition/">Walk the gallery →</a></div></div>
+ <div class="row rv" id="rr">
+  <a class="it" href="/shop/forest-wolf/"><div class="ph"><img src="/media/shop/W1.webp" alt="Forest Wolf, carved relief" loading="lazy" width="640" height="480"></div><h4>Forest Wolf</h4><p>A wolf coming out of the pines, in deep relief</p></a>
+  <a class="it" href="/shop/holy-family-nativity/"><div class="ph"><img src="/media/shop/D9.webp" alt="Holy Family Nativity, carved relief" loading="lazy" width="640" height="480"></div><h4>Holy Family Nativity</h4><p>Mary, Joseph and the Child under an arch</p></a>
+  <a class="it" href="/shop/santa-maddalena/"><div class="ph"><img src="/media/shop/SM.webp" alt="Santa Maddalena, carved relief" loading="lazy" width="640" height="480"></div><h4>Santa Maddalena</h4><p>The little church below the Odle peaks, carved from real mountain data</p></a>
+  <a class="it" href="/shop/rococo-nativity/"><div class="ph"><img src="/media/shop/A3.webp" alt="Rococo Nativity, carved relief" loading="lazy" width="640" height="480"></div><h4>Rococo Nativity</h4><p>A full nativity scene in a carved rococo frame</p></a>
+  <a class="it" href="/shop/angel-of-light/"><div class="ph"><img src="/media/shop/D10.webp" alt="Angel of Light, carved relief" loading="lazy" width="640" height="480"></div><h4>Angel of Light</h4><p>An arched angel panel with every feather carved</p></a>
+  <a class="it" href="/shop/risen-christ-lily-cross/"><div class="ph"><img src="/media/shop/K7.webp" alt="Risen Christ Lily Cross, carved relief" loading="lazy" width="640" height="480"></div><h4>Risen Christ Lily Cross</h4><p>The risen Christ with Easter lilies</p></a>
+  <a class="it" href="/shop/praying-hands-cross/"><div class="ph"><img src="/media/shop/D8.webp" alt="Praying Hands Cross, carved relief" loading="lazy" width="640" height="480"></div><h4>Praying Hands Cross</h4><p>Folded hands at the heart of a cross</p></a>
+  <a class="it" href="/shop/risen-christ-cross/"><div class="ph"><img src="/media/shop/K6.webp" alt="Risen Christ Cross, carved relief" loading="lazy" width="640" height="480"></div><h4>Risen Christ Cross</h4><p>Christ risen, carved in deep relief for Easter</p></a>
+  <a class="it" href="/shop/christmas-ornament-set/"><div class="ph"><img src="/media/shop/OK.webp" alt="Christmas Ornament Set, carved relief" loading="lazy" width="640" height="480"></div><h4>Christmas Ornament Set</h4><p>Six round reliefs: Santa, stag, cardinal, bells and more</p></a>
+ </div></div>
+ <div class="shelf two"><div class="sh rv"><h3>Laser <em>files</em></h3><div class="r"><span class="mono">Boards · coins · coasters · ornaments</span><div class="nav2" data-for="rl"><button aria-label="Back">←</button><button aria-label="More">→</button></div><a class="all mono" href="/shop/#d-laser">See all 33 →</a></div></div>
+ <div class="row rv" id="rl">
+  <a class="it" href="/shop/christmas-coasters-set-of-12/"><div class="ph"><img src="/media/shop/LXcc.webp" alt="Christmas Coasters, Set of 12, laser engraving file" loading="lazy" width="640" height="480"></div><h4>Christmas Coasters, Set of 12</h4><p>Santa, nativity and winter friends together</p></a>
+  <a class="it" href="/shop/wolf-cutting-board/"><div class="ph"><img src="/media/shop/LBwolf.webp" alt="Wolf Cutting Board, laser engraving file" loading="lazy" width="640" height="480"></div><h4>Wolf Cutting Board</h4><p>A wolf for maple or slate, with room for a name</p></a>
+  <a class="it" href="/shop/highland-cow-cutting-board/"><div class="ph"><img src="/media/shop/LBcow.webp" alt="Highland Cow Cutting Board, laser engraving file" loading="lazy" width="640" height="480"></div><h4>Highland Cow Cutting Board</h4><p>The shaggy one everybody asks for</p></a>
+  <a class="it" href="/shop/lion-coin/"><div class="ph"><img src="/media/shop/CNlion.webp" alt="Lion Coin, laser engraving file" loading="lazy" width="640" height="480"></div><h4>Lion Coin</h4><p>A lion&#x27;s face in deep coin relief</p></a>
+  <a class="it" href="/shop/laser-depth-maps-set-of-10/"><div class="ph"><img src="/media/shop/LXdepth.webp" alt="Laser Depth Maps, Set of 10, laser engraving file" loading="lazy" width="640" height="480"></div><h4>Laser Depth Maps, Set of 10</h4><p>Snowflakes and more for a fiber laser</p></a>
+  <a class="it" href="/shop/all-16-cutting-boards/"><div class="ph"><img src="/media/shop/LBfull.webp" alt="All 16 Cutting Boards, laser engraving file" loading="lazy" width="640" height="480"></div><h4>All 16 Cutting Boards</h4><p>The complete collection in one download</p></a>
+  <a class="it" href="/shop/christmas-ornaments-set-of-12/"><div class="ph"><img src="/media/shop/LXorn.webp" alt="Christmas Ornaments, Set of 12, laser engraving file" loading="lazy" width="640" height="480"></div><h4>Christmas Ornaments, Set of 12</h4><p>Twelve ornaments that look carved</p></a>
+  <a class="it" href="/shop/tree-of-life-coin/"><div class="ph"><img src="/media/shop/CNtree.webp" alt="Tree of Life Coin, laser engraving file" loading="lazy" width="640" height="480"></div><h4>Tree of Life Coin</h4><p>Celtic roots and branches in deep coin relief</p></a>
+ </div></div>
+ <div class="shelf two"><div class="sh rv"><h3>Add-ons <em>for Blender</em></h3><div class="r"><span class="mono">The tools behind the reliefs</span><a class="all mono" href="/studio/">Enter the studio →</a></div></div>
+ <div class="row three rv">
+  <a class="it" href="/shop/carvable/"><div class="ph"><img src="/media/carvable_01.jpg" alt="Carvable add-on for Blender" loading="lazy"></div><h4>Carvable</h4><p>A picture becomes a relief you can carve</p></a>
+  <a class="it" href="/shop/framekeeper/"><div class="ph"><img src="/media/fk_01.jpg" alt="Framekeeper add-on for Blender" loading="lazy"></div><h4>Framekeeper</h4><p>One shot, every format, nothing reframed by hand</p></a>
+  <a class="it" href="/shop/stairwright/"><div class="ph"><img src="/media/sw_03.jpg" alt="Stairwright add-on for Blender" loading="lazy"></div><h4>Stairwright</h4><p>A staircase from one number</p></a>
+ </div></div>
 </div></section>
 
 <div class="wrap">
@@ -301,7 +323,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:50px 0 40px}
   b.onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});f.onclick=()=>r.scrollBy({left:step(),behavior:'smooth'});});
 })();
 </script>
-<script src="/js/doors_fx.js?v=2de872d3"></script><script src="/js/doors_fx3.js?v=7ba836cf"></script><script src="/js/doors_fx_new.js?v=45af0a8f"></script><script src="/js/doors_fx_dust.js?v=a5c329c7"></script>
+<script src="/js/doors_fx.js?v=2de872d3"></script><script src="/js/doors_fx3.js?v=f9f9c2a2"></script><script src="/js/doors_fx_new.js?v=c42b30fe"></script><script src="/js/doors_fx_dust.js?v=db55dd63"></script>
 <script>
 /* doors: the clicked wing opens into its house, every house its own way */
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Larklock"><meta property="og:url" content="https://larklock.com/studio/">
 <meta property="og:title" content="Larklock Studio · CNC reliefs, laser files, Blender add-ons"><meta property="og:description" content="CNC relief files, laser engraving files and the Blender add-ons they are made with. Every carving here is lit live from the height map you download.">
-<meta property="og:image" content="https://larklock.com/og/studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Holy Family relief in walnut, lit by a candle in a chapel niche">
+<meta property="og:image" content="https://larklock.com/og/studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Holy Family relief in walnut on a green gallery wall, under a brass picture lamp">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Larklock", "item": "https://larklock.com/"}, {"@type": "ListItem", "position": 2, "name": "Studio", "item": "https://larklock.com/studio/"}]}</script>
 <meta name="color-scheme" content="only dark"><style>:root{color-scheme:only dark}</style>
@@ -16,8 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a quiet workshop at night, one lamp, objects that are real
-   IDEA: the home page is the lobby of the exhibition; the first thing you see is a carving being cut, then lit by the candle you can take
-   PICTURE: the chapel niche from room I, live relief from the real height map
+   IDEA: the home page is the lobby of the exhibition; the first thing you see is a carving being cut, then yours to light and turn
+   PICTURE: the green gallery wall with its brass lamp, live relief from the real height map
    COLOUR and TYPE: walnut dark #120C08, candle #F0CE94, ember #E8743A; Cinzel caps, Cormorant italic, Manrope text, JetBrains Mono labels
    LAYOUT: full-screen hero, then doors, rooms, collection, laser, add-ons, note, footer */
 :root{--bg:#120C08;--bg2:#1A120C;--ink:#F2E7D5;--mut:#B9A68A;--dim:#7E6C57;--gold:#F0CE94;--ember:#E8743A;--line:rgba(255,226,180,.14)}
@@ -35,7 +35,7 @@ h1,h2,h3{font-weight:600;margin:0}
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,backdrop-filter .4s}
-header.solid{background:rgba(18,12,8,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.solid{background:rgba(18,12,8,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .seal{width:30px;height:30px;border:1px solid rgba(242,231,213,.55);border-radius:50%;display:grid;place-items:center;font:600 15px Cinzel}
@@ -47,10 +47,11 @@ nav.main{display:flex;gap:30px}nav.main a{text-decoration:none;font:500 11px "Je
 /* hero */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#0B0705}
 .hero .room{position:absolute;left:0;top:0;transform-origin:0 0}
-.hero .room video,.hero .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .room .glow{position:absolute;inset:0;mix-blend-mode:soft-light;pointer-events:none}.hero canvas.r3{opacity:0;pointer-events:none}.hero canvas#rl{cursor:grab;touch-action:pan-y}.hero.grab,.hero.grab *{cursor:grabbing!important}
+.hero .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero canvas.rl{position:absolute;transform:translate(-50%,-50%);z-index:2;touch-action:none}
-.hero .veil{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgba(11,7,5,.92) 0%,rgba(11,7,5,.72) 30%,rgba(11,7,5,0) 56%),linear-gradient(0deg,rgba(11,7,5,.9) 0%,rgba(11,7,5,0) 26%)}
-.orb{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;z-index:5;pointer-events:none;background:#FFF4DD;box-shadow:0 0 12px 4px rgba(255,214,150,.9),0 0 60px 22px rgba(255,170,90,.35);opacity:0;transition:opacity .6s}
+.hero .veil{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgba(9,18,14,.78) 0%,rgba(9,18,14,.5) 30%,rgba(9,18,14,0) 52%),linear-gradient(0deg,rgba(18,12,8,1) 0%,rgba(18,12,8,0) 16%)}
+.hero .orb{display:none}.orb{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;z-index:5;pointer-events:none;background:#FFF4DD;box-shadow:0 0 12px 4px rgba(255,214,150,.9),0 0 60px 22px rgba(255,170,90,.35);opacity:0;transition:opacity .6s}
 .orb.on{opacity:1}
 .hero .copy{position:absolute;z-index:6;left:max(28px,calc((100vw - 1240px)/2 + 28px));top:50%;transform:translateY(-46%);width:min(520px,44vw)}
 .kick{color:var(--gold);display:flex;gap:14px;align-items:center}.kick:before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
@@ -62,8 +63,7 @@ nav.main{display:flex;gap:30px}nav.main a{text-decoration:none;font:500 11px "Je
 .meter .bar2{width:160px;height:1px;background:rgba(240,206,148,.2);margin:8px auto 0;position:relative;overflow:hidden}
 .meter .bar2 i{position:absolute;inset:0;background:var(--gold);transform-origin:0 0;transform:scaleX(0)}
 .meter.done .bar2{opacity:0;transition:opacity .8s}
-.hint{position:absolute;z-index:6;right:max(28px,calc((100vw - 1240px)/2 + 28px));bottom:34px;color:var(--mut);display:flex;gap:10px;align-items:center}
-.hint i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.hint{position:absolute;z-index:6;right:max(28px,calc((100vw - 1240px)/2 + 28px));bottom:26px;opacity:0;transition:opacity .6s}.hint.on{opacity:1}
 .down{position:absolute;z-index:6;left:50%;bottom:22px;transform:translateX(-50%);color:var(--dim);text-decoration:none;text-align:center}
 .down:after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:drip 2.4s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -113,6 +113,8 @@ main>section,main>div{position:relative;z-index:2}
 .expo .walk{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:20px;flex-wrap:wrap}
 .expo .walk p{color:var(--mut);margin:0;max-width:600px}
 
+.wide{position:relative;display:block;border-radius:4px;overflow:hidden;border:1px solid var(--line)}.wide img{width:100%;height:auto;min-height:320px;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.wide:hover img{transform:scale(1.03)}.wide .btn{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);white-space:nowrap}
+
 /* collection */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .card{text-decoration:none;display:block}
@@ -124,7 +126,7 @@ main>section,main>div{position:relative;z-index:2}
 .card h3{font:600 20px Cinzel;letter-spacing:.03em}
 .card .no{color:var(--gold)}.card .no.e{color:var(--ember)}
 .card p{color:var(--mut);margin:6px 0 0;font-size:14px}
-.card.wide{grid-column:span 2}.card.wide .ph{aspect-ratio:auto;height:calc(100% - 78px)}
+.card.full{grid-column:1/-1}.card.full .ph{aspect-ratio:auto;height:clamp(220px,26vw,340px)}.card.wide{grid-column:span 2}.card.wide .ph{aspect-ratio:auto;height:calc(100% - 78px)}
 
 /* laser */
 .laser{background:linear-gradient(180deg,var(--bg),#160D08 40%,var(--bg))}
@@ -166,7 +168,8 @@ footer{border-top:1px solid var(--line);margin-top:120px;padding:60px 0 40px;pos
 
 @media (max-width:900px){
  nav.main{display:none}
- .hero .veil{background:linear-gradient(0deg,rgba(11,7,5,.97) 0%,rgba(11,7,5,.85) 34%,rgba(11,7,5,0) 60%)}
+ header{background:#16231C;border-bottom:1px solid rgba(233,194,122,.2)}.bar{height:60px}.hero{background:#17241D}
+ .hero .veil{background:linear-gradient(0deg,#120C08 0%,#121410 22%,#131A15 39%,rgba(18,24,19,0) 52%)}
  .hero .copy{top:auto;bottom:34px;transform:none;width:auto;right:24px;left:24px}
  .hero h1{font-size:clamp(42px,13vw,64px);margin:14px 0 12px}
  .hero p.lede{font-size:15px;margin-bottom:22px}
@@ -212,14 +215,14 @@ try{const v=JSON.parse(sessionStorage.getItem('lk_door')||'null');if(v){sessionS
 <div class="lamp" aria-hidden="true"></div>
 <header id="hdr"><div class="wrap bar">
  <a class="brand" href="/"><span class="seal">L</span><b>LARKLOCK</b><span class="mono">Studio</span></a>
- <nav class="main" aria-label="Main"><a href="/studio/exhibition/">Exhibition</a><a href="#collection">Reliefs</a><a href="#laser">Laser</a><a href="#tools">Add-ons</a><a href="/shop/">Everything</a></nav>
+ <nav class="main" aria-label="Main"><a href="/studio/exhibition/">Gallery</a><a href="#collection">Reliefs</a><a href="#laser">Laser</a><a href="#tools">Add-ons</a><a href="/shop/">Everything</a></nav>
  <a class="shop" href="https://larklock.etsy.com">Etsy shop ↗</a>
 </div></header>
 
 <main>
 <section class="hero" id="hero" aria-label="Holy Family relief, carved and lit live">
- <div class="room" id="room"><img src="/media/plates/PW_kaplica_v.webp" alt=""><video src="/media/plates/PW_kaplica_v.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
- <canvas class="rl" id="rl" aria-label="Holy Family relief in walnut, lit live from its height map"></canvas>
+ <div class="room" id="room"><img src="/media/plates/wall_green.webp" alt=""><i class="glow" id="glow"></i></div>
+ <canvas class="rl" id="rl" aria-label="Holy Family relief in walnut, lit live from its height map"></canvas><canvas class="rl r3" id="r3" aria-hidden="true"></canvas>
  <div class="veil"></div>
  <div class="orb" id="orb"></div>
  <div class="meter mono" id="meter"><span id="mt">Cutting · ⅛ in ball nose</span><div class="bar2"><i id="mb"></i></div></div>
@@ -227,9 +230,9 @@ try{const v=JSON.parse(sessionStorage.getItem('lk_door')||'null');if(v){sessionS
   <span class="mono kick">Studio for carvers &amp; makers</span>
   <h1>Carved<em>by light.</em></h1>
   <p class="lede">CNC relief files, laser files and the Blender add-ons we build them with. Every carving on this site is lit live from the height map you download.</p>
-  <div class="cta"><a class="btn solid" href="/studio/exhibition/">Enter the exhibition</a><a class="btn line" href="#carve">Carve your name</a></div>
+  <div class="cta"><a class="btn solid" href="/studio/exhibition/">Walk the gallery</a><a class="btn line" href="#carve">Carve your name</a></div>
  </div>
- <div class="hint mono" id="hint"><i></i><span>Move the light</span></div>
+ <div class="hint" id="hint"></div>
  <a class="down mono" href="#doors">Scroll</a>
 </section>
 
@@ -254,36 +257,30 @@ try{const v=JSON.parse(sessionStorage.getItem('lk_door')||'null');if(v){sessionS
 <section class="sec" id="doors"><div class="wrap">
  <div class="sh rv"><h2>Three rooms,<br><em>one workshop</em></h2><p>Relief files for CNC routers, engraving files for diode, CO₂ and fiber lasers, and the Blender tools behind them.</p></div>
  <div class="doors">
-  <a class="door rv" href="#collection"><img src="/media/d9_04_chapel_w.jpg" alt="Holy Family walnut relief in a chapel niche" loading="lazy"><span class="tl num">I</span><div class="in"><span class="mono st">CNC reliefs</span><h3>Reliefs</h3><p>STL in two depths, a 16-bit height map and the cut outline.</p><div class="go mono"><span>8 pieces</span><b>→</b></div></div></a>
+  <a class="door rv" href="#collection"><img src="/media/tile_reliefs.webp" alt="Forest Wolf walnut relief on a green gallery wall under a brass lamp" loading="lazy"><span class="tl num">I</span><div class="in"><span class="mono st">CNC reliefs</span><h3>Reliefs</h3><p>STL in two depths, a 16-bit height map and the cut outline.</p><div class="go mono"><span>9 pieces</span><b>→</b></div></div></a>
   <a class="door rv d1" href="/laser/"><img src="/media/card_laser_12.jpg" alt="Twelve Christmas coasters engraved in maple" loading="lazy"><span class="tl num">II</span><div class="in"><span class="mono ember">Laser files</span><h3>Laser</h3><p>Cutting boards with a name ribbon, coasters and ornaments, one pass.</p><div class="go mono"><span>Burn your name</span><b>→</b></div></div></a>
   <a class="door rv d2" href="#tools"><img src="/media/carvable_01.jpg" alt="Carvable add-on turning an image into a relief" loading="lazy"><span class="tl num">III</span><div class="in"><span class="mono st">Blender add-ons</span><h3>Add-ons</h3><p>Carvable, Framekeeper and Stairwright, for Blender 4.5 LTS and up.</p><div class="go mono"><span>3 tools</span><b>→</b></div></div></a>
  </div>
 </div></section>
 
 <section class="sec expo" id="expo"><div class="wrap">
- <div class="sh rv"><h2>The exhibition,<br><em>five rooms</em></h2><p>Scroll and each piece is cut from the blank, oiled and hung in its own room. Hold the lamp, turn the carving, read how it was made.</p></div>
- <div class="rooms">
-  <a class="rm rv" href="/studio/exhibition/"><div class="ph"><img src="/media/home/room1.webp" alt="Room I, Holy Family in a chapel niche" loading="lazy"></div><div class="lab"><span class="num">I</span><div><b>Holy Family</b><small class="mono">The chapel</small></div></div></a>
-  <a class="rm rv d1" href="/studio/exhibition/"><div class="ph"><img src="/media/home/room2.webp" alt="Room II, Rococo Nativity in a gilded frame" loading="lazy"></div><div class="lab"><span class="num">II</span><div><b>Rococo Nativity</b><small class="mono">The salon</small></div></div></a>
-  <a class="rm rv d2" href="/studio/exhibition/"><div class="ph"><img src="/media/home/room3.webp" alt="Room III, Santa coaster on a laser bed" loading="lazy"></div><div class="lab"><span class="num">III</span><div><b>Laser coasters</b><small class="mono">The laser bed</small></div></div></a>
-  <a class="rm rv d3" href="/studio/exhibition/"><div class="ph"><img src="/media/home/room4.webp" alt="Room IV, Carvable relief on a desk" loading="lazy"></div><div class="lab"><span class="num">IV</span><div><b>Carvable</b><small class="mono">The desk</small></div></div></a>
-  <a class="rm rv d4" href="/studio/exhibition/"><div class="ph"><img src="/media/home/room5.webp" alt="Room V, the collection on a gallery wall" loading="lazy"></div><div class="lab"><span class="num">V</span><div><b>Carved by light</b><small class="mono">The gallery</small></div></div></a>
- </div>
- <div class="walk rv"><p>About two minutes, best on a computer, works on a phone.</p><a class="btn solid" href="/studio/exhibition/">Walk through the exhibition →</a></div>
+ <div class="sh rv"><h2>The gallery,<br><em>nine carvings</em></h2><p>One long green wall and a brass lamp over every piece. Walk along it, light each carving yourself, turn it in your hand.</p></div>
+ <a class="wide rv" href="/studio/exhibition/"><img src="/media/home/gallery_wide.webp" alt="Walnut reliefs on a green panelled gallery wall, each under a brass picture lamp" width="2000" height="860" loading="lazy"><span class="btn solid">Walk the gallery →</span></a>
 </div></section>
 
 <section class="sec" id="collection"><div class="wrap">
  <div class="sh rv"><h2>The<br><em>collection</em></h2><p>Each piece is numbered like an object in a museum catalogue, with its size, depth and files on the label.</p></div>
  <div class="grid">
   <a class="card rv" href="/shop/holy-family-nativity/"><div class="ph"><img src="/media/card_d9.jpg" alt="Holy Family carved walnut relief on travertine" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Holy Family Nativity</h3><span class="mono no">R · 09</span></div><p>Arched panel · 9.1 × 12.2 in · STL + height map</p></a>
-  <a class="card rv d1" href="/shop/rococo-nativity/"><div class="ph"><img src="/media/card_a3.jpg" alt="Rococo Nativity carved walnut relief on travertine" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Rococo Nativity</h3><span class="mono no">R · 03</span></div><p>Shaped frame · 14.4 × 24 in · STL + height map</p></a>
-  <a class="card rv d2" href="/shop/forest-wolf/"><div class="ph"><img src="/media/card_w1.webp" alt="Forest Wolf, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Forest Wolf</h3><span class="mono no">R · 01</span></div><p>Arched panel · 8.6 × 12 in · STL + height map</p></a>
-  <a class="card rv" href="/shop/angel-of-light/"><div class="ph"><img src="/media/card_d10.webp" alt="Angel of Light, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Angel of Light</h3><span class="mono no">R · 10</span></div><p>Pointed arch · 8.9 × 11.6 in · STL + height map</p></a>
-  <a class="card rv d1" href="/shop/praying-hands-cross/"><div class="ph"><img src="/media/card_d8.webp" alt="Praying Hands Cross, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Praying Hands Cross</h3><span class="mono no">R · 08</span></div><p>Cross · 8.1 × 12 in · STL + height map</p></a>
-  <a class="card rv d2" href="/shop/risen-christ-cross/"><div class="ph"><img src="/media/card_k6.webp" alt="Risen Christ Cross, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Risen Christ Cross</h3><span class="mono no">R · 06</span></div><p>Cross · 8.7 × 12 in · STL + height map</p></a>
-  <a class="card rv" href="/shop/risen-christ-lily-cross/"><div class="ph"><img src="/media/card_k7.webp" alt="Risen Christ Lily Cross, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Risen Christ Lily Cross</h3><span class="mono no">R · 07</span></div><p>Cross · 8.6 × 12 in · STL + height map</p></a>
-  <a class="card rv d1" href="/shop/christmas-ornament-set/"><div class="ph"><img src="/media/card_ok.webp" alt="Christmas Ornament Set, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Christmas Ornament Set</h3><span class="mono no">R · 11</span></div><p>Set of six · six rounds, about 3.7 in · STL + height map</p></a>
-  <a class="card rv d2" href="/laser/"><div class="ph"><img src="/media/card_laser_12.jpg" alt="Twelve Christmas coaster designs engraved in maple" loading="lazy"><span class="tag mono">Laser</span></div><div class="meta"><h3>Laser files</h3><span class="mono no e">L · 01–33</span></div><p>Boards, coins, coasters and ornaments</p></a>
+  <a class="card rv d1" href="/shop/santa-maddalena/"><div class="ph"><img src="/media/card_sm.webp" alt="Santa Maddalena, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Santa Maddalena</h3><span class="mono no">R · 12</span></div><p>Landscape panel · 12 × 9 in · STL + height map</p></a>
+  <a class="card rv d2" href="/shop/rococo-nativity/"><div class="ph"><img src="/media/card_a3.jpg" alt="Rococo Nativity carved walnut relief on travertine" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Rococo Nativity</h3><span class="mono no">R · 03</span></div><p>Shaped frame · 14.4 × 24 in · STL + height map</p></a>
+  <a class="card rv" href="/shop/forest-wolf/"><div class="ph"><img src="/media/card_w1.webp" alt="Forest Wolf, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Forest Wolf</h3><span class="mono no">R · 01</span></div><p>Arched panel · 8.6 × 12 in · STL + height map</p></a>
+  <a class="card rv d1" href="/shop/angel-of-light/"><div class="ph"><img src="/media/card_d10.webp" alt="Angel of Light, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Angel of Light</h3><span class="mono no">R · 10</span></div><p>Pointed arch · 8.9 × 11.6 in · STL + height map</p></a>
+  <a class="card rv d2" href="/shop/praying-hands-cross/"><div class="ph"><img src="/media/card_d8.webp" alt="Praying Hands Cross, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Praying Hands Cross</h3><span class="mono no">R · 08</span></div><p>Cross · 8.1 × 12 in · STL + height map</p></a>
+  <a class="card rv" href="/shop/risen-christ-cross/"><div class="ph"><img src="/media/card_k6.webp" alt="Risen Christ Cross, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Risen Christ Cross</h3><span class="mono no">R · 06</span></div><p>Cross · 8.7 × 12 in · STL + height map</p></a>
+  <a class="card rv d1" href="/shop/risen-christ-lily-cross/"><div class="ph"><img src="/media/card_k7.webp" alt="Risen Christ Lily Cross, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Risen Christ Lily Cross</h3><span class="mono no">R · 07</span></div><p>Cross · 8.6 × 12 in · STL + height map</p></a>
+  <a class="card rv d2" href="/shop/christmas-ornament-set/"><div class="ph"><img src="/media/card_ok.webp" alt="Christmas Ornament Set, carved relief" loading="lazy"><span class="tag mono">CNC relief</span></div><div class="meta"><h3>Christmas Ornament Set</h3><span class="mono no">R · 11</span></div><p>Set of six · six rounds, about 3.7 in · STL + height map</p></a>
+  <a class="card rv full" href="/laser/"><div class="ph"><img src="/media/card_laser_12.jpg" alt="Twelve Christmas coaster designs engraved in maple" loading="lazy"><span class="tag mono">Laser</span></div><div class="meta"><h3>Laser files</h3><span class="mono no e">L · 01–33</span></div><p>Boards, coins, coasters and ornaments</p></a>
  </div>
 </div></section>
 
@@ -312,9 +309,9 @@ try{const v=JSON.parse(sessionStorage.getItem('lk_door')||'null');if(v){sessionS
   <div><a class="brand" href="/"><span class="seal">L</span><b>LARKLOCK</b></a><p class="say">Files to carve and engrave, lit by the light you hold.</p></div>
   <div><h4>Shop</h4><a href="#collection">Relief files</a><a href="/laser/">Laser files</a><a href="https://larklock.etsy.com">Etsy shop ↗</a></div>
   <div><h4>Add-ons</h4><a href="/shop/carvable/">Carvable</a><a href="/shop/framekeeper/">Framekeeper</a><a href="/shop/stairwright/">Stairwright</a><a href="https://blender.larklock.com/">All about the add-ons ↗</a></div>
-  <div><h4>Studio</h4><a href="/studio/exhibition/">The exhibition</a><a href="mailto:hello@larklock.com">hello@larklock.com</a><a href="/#printables">Printables</a></div>
+  <div><h4>Studio</h4><a href="/studio/exhibition/">The gallery</a><a href="mailto:hello@larklock.com">hello@larklock.com</a><a href="/#printables">Printables</a></div>
  </div>
  <div class="legal mono"><span>© 2026 Larklock</span><span>larklock.com</span></div>
 </div></footer>
-<script src="/js/relight2.js?v=7dbbbb4c"></script><script src="/js/burn.js?v=583620d8"></script><script src="/js/home.js?v=7cd5ec94"></script><script src="/js/save.js?v=ae750d5d"></script><script src="/js/carve.js?v=2d96bd06"></script>
+<script src="/js/relight2.js?v=7dbbbb4c"></script><script src="/js/burn.js?v=583620d8"></script><script src="/js/relief3d.js?v=13de875f"></script><script src="/js/turn.js?v=fd39029b"></script><script src="/js/home.js?v=1ead795d"></script><script src="/js/save.js?v=ae750d5d"></script><script src="/js/carve.js?v=2d96bd06"></script>
 </body></html>

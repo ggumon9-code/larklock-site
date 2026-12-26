@@ -38,7 +38,7 @@ MODES.DUST={T:3.5,mesh:1,scal:1,mid:.9,arrive:'done',
  draw(S,t){const{gl,X,W,H,rect:q,bo:b}=S,F=1.25*H;wipe(gl);if(t>=3.44){X.bg(S,{D:4,k:1});return;}
   const h1=Math.min(H*.90,W*.90*b.h/b.w),k=io(2.34,3.12,t),h=mix(h1,b.h,k),w=h*b.w/b.h,pos=[mix(W/2,b.x,k),mix(H*.5,b.y,k),0];
   const c=path([[0,1.15,-.20],[1.05,1.0,-.18],[1.85,.26,.06],[2.35,-.20,.04],[3.12,0,0]],Math.min(t,3.12)),rot=mul(rx(c[1]),ry(c[0]));
-  X.bg(S,{lum:sm(.04,.34,t),c0:[.120,.070,.038],c1:[.026,.016,.011],ce:[.5,.52],k:sm(2.30,3.0,t)});
+  X.bg(S,{lum:sm(.04,.34,t),c0:[.050,.088,.070],c1:[.012,.021,.017],ce:[.5,.52],k:sm(2.30,3.0,t)});
   const cool=sm(1.86,2.36,t),hz=mix(w*.42,w*.15,io(1.8,2.6,t)),la=mix(-2.8,-2.25,sm(1.3,3.0,t)),L=[Math.cos(la)*.80,-.46,mix(-.52,-.38,sm(2.0,2.6,t))],l=Math.hypot(...L);
   if(t>1.30){gl.enable(gl.DEPTH_TEST);const lp=L.map((v,i)=>pos[i]+v/l*F*.75);X.s.on({R:[W,H],f:F,Y:3,X:2,C:3,lp,lp2:[W*2.2,H*1.2,-F*.6],fog:mix(1.05,.62,sm(2.5,3.2,t))});
    /* the carving hides what lies behind it, long before it is wood */

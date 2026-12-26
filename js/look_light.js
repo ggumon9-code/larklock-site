@@ -3,31 +3,35 @@
 const {el}=LKX,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 const flat=(()=>{const c=document.createElement('canvas');c.width=c.height=4;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,4,4);return c.toDataURL();})();
 const WOOD=[['walnut','Walnut','#6E4B36'],['oak','Oak','#B98A55'],['maple','Maple','#DDBE92'],['cherry','Cherry','#9A5535']],METAL=[['brass','Brass','#D8A848'],['silver','Silver','#BFC4CB'],['copper','Copper','#C97B52'],['iron','Blackened','#565B63']];
-const M={D10:76,D8:76,D9:76,W1:76,K6:76,K7:76};
+const M={D10:76,D8:76,D9:76,W1:76,K6:76,K7:76,SM:76};
 const many=(p,n,t)=>[...Array(n)].map((_,i)=>[p+(i+1),t[i]]);
 const COINS=[['CNlion','Lion'],['CNmichael','St. Michael'],['CNspartan','Spartan'],['CNshepherd','Shepherd'],['CNodin','Odin'],['CNskull','Skull'],['CNmori','Memento mori'],['CNtree','Tree of life']];
 const SETS={OK:many('OK',6,['Santa','Snowman','Stag','Tree','Cardinal','Bells']),CNall:COINS,LXdepth:many('LX',10,['Snowflake','Wheel','Snowflake','Star lace','Sunflower','Lotus','Medallion','Snowflake','Rosette','Snowflake'])};
 LKX.light=LKX.LXdepth=c=>{const {P,ctl,reduce,touch}=c,coin=P.g==='laser',set=SETS[P.c],MT=coin?METAL:WOOD;let id=set?set[0][0]:P.c,B=null,raf=0,t0=performance.now(),on=1;
-  const wrap=el('div');wrap.style.cssText='position:absolute;inset:0;display:grid;place-items:center;touch-action:pan-y;cursor:grab';c.desk.append(wrap);if(innerWidth<=1000)c.desk.style.height='min(72svh,560px)';
-  const L={x:-.5,y:-.55,tx:-.5,ty:-.55,held:0},R={a:0,b:0,ta:0,tb:0};let wood=hex(MT[0][2]),want=wood.slice(),drag=null,last=0,cv=null,key='';
-  function put(){if(cv)cv.remove();const box=el('canvas');cv=box;box.style.cssText='display:block;opacity:0;transition:opacity .5s;pointer-events:none';box.setAttribute('role','img');box.setAttribute('aria-label',P.n+', a live view you can light and turn');wrap.append(box);const k=id;B=Relief3D(box,k==='A3'?'/media/a3_nm.webp':`/media/light/${k}.webp`,{pad:.12,label:coin?'2 IN COIN':'CARVED RELIEF',grain:coin?flat:null});
+  const wrap=el('div');wrap.style.cssText='position:absolute;inset:0;display:grid;place-items:center;touch-action:pan-y;cursor:grab';
+  /* the wall of the gallery: panelled, painted green, a brass picture lamp over the piece (rendered in Blender for this page) */
+  const wall=el('div'),glow=el('div');wall.style.cssText='position:absolute;inset:0;pointer-events:none;background:#24352D url(/media/plates/wall_green.webp) center/auto no-repeat';glow.style.cssText='position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light';c.desk.append(wall,glow,wrap);if(innerWidth<=1000)c.desk.style.height='min(76svh,600px)';let U=500;
+  const L={x:-.3,y:-.8,tx:-.3,ty:-.8},T=LKTurn.Turn(reduce);let wood=hex(MT[0][2]),want=wood.slice(),cv=null,key='',mine=false,prev=0;
+  const hold=(x,y)=>{L.tx=x;L.ty=y;mine=true;},bar=LKTurn.Controls({turn:T,get:()=>[L.x/1.05,L.y/1.05],set:(x,y)=>hold(x*1.05,y*1.05)});
+  bar.style.cssText='position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;white-space:nowrap';c.desk.append(bar);
+  function put(){if(cv)cv.remove();const box=el('canvas');cv=box;box.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .5s;pointer-events:none';box.setAttribute('role','img');box.setAttribute('aria-label',P.n+', a live view you can light and turn');wrap.append(box);const k=id;B=Relief3D(box,k==='A3'?'/media/a3_nm.webp':`/media/light/${k}.webp`,{pad:.12,label:coin?'2 IN COIN':'CARVED RELIEF',grain:coin?flat:null});
     B.ready.then(()=>{if(k!==id||!B.w){if(!B.w)c.say('This browser cannot show the live view.');return;}fit();key='';box.style.opacity=1;});}
-  function fit(){if(!B||!B.w)return;const w=wrap.clientWidth-20,h=wrap.clientHeight-20,W=B.w*1.24,H=B.h*1.24,s=Math.min(w/W,h/H);cv.style.width=W*s+'px';cv.style.height=H*s+'px';B.s=s;key='';}
+  function fit(){if(!B||!B.w)return;const w=wrap.clientWidth,h=wrap.clientHeight;U=h/1.55;wall.style.backgroundSize=U*3.6+'px '+U*1.7+'px';const W=B.w*1.24,H=B.h*1.24,s=Math.min((w-28)/B.w,U*1.3/B.w,U*(coin?.8:1)/B.h);cv.style.width=W*s+'px';cv.style.height=H*s+'px';B.s=s;key='';}
   const spec=[];if(set)spec.push({k:'id',t:'seg',l:P.c==='OK'?'Six in the set':`${set.length} in the set`,v:id,o:set});
-  spec.push({k:'m',t:'seg',l:coin?'Metal':'Wood',v:MT[0][0],o:MT.map(m=>[m[0],m[1]])},{k:'l',t:'range',l:'Move the lamp',min:-180,max:180,v:-45,f:()=>''},{k:'r',t:'range',l:'Turn it',min:-54,max:54,v:0,f:v=>v?Math.abs(v)+'° '+(v<0?'left':'right'):''},{k:'d',t:'range',l:'Cut depth',min:25,max:100,v:100,f:v=>coin||P.c==='OK'?v+' %':(.75*v/100).toFixed(2)+' in on a 12 in piece'});
-  const v=c.ui(ctl,spec,(v,k)=>{if(k==='id'){id=v.id;put();}if(k==='m')want=hex(MT.find(m=>m[0]===v.m)[2]);if(k==='l'){L.held=1;const a=v.l*Math.PI/180;L.tx=Math.sin(a)*.72;L.ty=-Math.cos(a)*.72;last=1e15;}if(k==='r'){L.tx=LS*v.r/57.3*1.15;L.ty=-.5;R.ta=v.r*Math.PI/180;R.tb=0;last=1e15;}});
-  const LS=1;const pos=e=>{const r=wrap.getBoundingClientRect();return [(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1];};
-  wrap.onpointermove=e=>{if(drag){R.ta=Math.max(-.94,Math.min(.94,drag.a+(e.clientX-drag.x)*.008));R.tb=Math.max(-.5,Math.min(.5,drag.b+(touch?0:(e.clientY-drag.y)*.006)));v._set.r(Math.round(R.ta*57.3));L.tx=LS*R.ta*1.15;L.ty=-.5;}else if(e.pointerType==='mouse'){const [x,y]=pos(e);L.tx=x*.95;L.ty=y*.95;}last=performance.now();};
-  wrap.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,a:R.ta,b:R.tb};wrap.setPointerCapture(e.pointerId);wrap.style.cursor='grabbing';last=performance.now();};
-  wrap.onpointerup=wrap.onpointercancel=()=>{drag=null;wrap.style.cursor='grab';};
-  wrap.onpointerleave=()=>{if(!drag){last=performance.now();}};
+  spec.push({k:'m',t:'seg',l:coin?'Metal':'Wood',v:MT[0][0],o:MT.map(m=>[m[0],m[1]])},{k:'d',t:'range',l:'Cut depth',min:25,max:100,v:100,f:v=>coin||P.c==='OK'?v+' %':(.75*v/100).toFixed(2)+' in on a 12 in piece'});
+  const v=c.ui(ctl,spec,(v,k)=>{if(k==='id'){id=v.id;put();}if(k==='m')want=hex(MT.find(m=>m[0]===v.m)[2]);});
+  wrap.onpointermove=e=>{if(T.drag)return T.move(e.clientX,e.clientY);if(e.pointerType==='mouse'&&B&&B.w){const r=wrap.getBoundingClientRect(),m=Math.max(B.w,B.h)*B.s*.75;hold((e.clientX-r.left-r.width/2)/m,(e.clientY-r.top-r.height/2)/m);}};
+  wrap.onpointerdown=e=>{if(!B||!B.w)return;T.down(e.clientX,e.clientY,B.w*B.s);wrap.setPointerCapture(e.pointerId);wrap.style.cursor='grabbing';};
+  wrap.onpointerup=wrap.onpointercancel=()=>{T.up();wrap.style.cursor='grab';};
   function tick(now){raf=requestAnimationFrame(tick);if(!on||!B||!B.w)return;
-    if(!drag&&now-last>2200&&last<1e14&&!reduce){const t=(now-t0)/1000;L.tx=Math.sin(t*.7)*.75;L.ty=-.45-.2*Math.cos(t*.9);if(!last)R.ta=Math.sin(t*.55)*.34;}
-    const k=reduce?1:.13;L.x+=(L.tx-L.x)*k;L.y+=(L.ty-L.y)*k;R.a+=(R.ta-R.a)*k;R.b+=(R.tb-R.b)*k;for(let i=0;i<3;i++)wood[i]+=(want[i]-wood[i])*k;
-    const W=B.w,H=B.h,m=Math.max(W,H),hm=(M[id]||(id==='A3'?86:coin?m*.045:41))*v.d/100,K=JSON.stringify([L.x.toFixed(3),L.y.toFixed(3),R.a.toFixed(3),R.b.toFixed(3),wood.map(x=>x.toFixed(2)),hm]);if(K===key)return;key=K;
-    B.draw({scale:B.s*Math.min(devicePixelRatio||1,2),hmax:hm,nk:1.15*Math.pow(v.d/100,.8),wood:wood.map(x=>x*(coin?1:1.1)),spec:coin?2.1:.75,amb:coin?.2:.24,point:1,P:[W/2+L.x*m*.75,H/2+L.y*m*.75,m*(coin?.42:.45)],R:m*1.15,gain:coin?1.55:2.1,lc:coin?[1,.96,.88]:[1,.9,.76],fc:coin?[.16,.18,.22]:[.1,.1,.12],fdir:[.3,.4,1],yaw:R.a,pitch:R.b});}
+    const dt=Math.min(.05,(now-(prev||now))/1000);prev=now;T.step(dt);
+    if(!mine&&!T.used&&!reduce){const t=(now-t0)/1000;L.tx=Math.sin(t*.55-.45)*.62;L.ty=-.72-.08*Math.cos(t*.8);}
+    const k=reduce?1:1-Math.exp(-dt*(mine?20:4)),kw=reduce?1:1-Math.exp(-dt*8);L.x+=(L.tx-L.x)*k;L.y+=(L.ty-L.y)*k;for(let i=0;i<3;i++)wood[i]+=(want[i]-wood[i])*kw;bar.draw();
+    const W=B.w,H=B.h,m=Math.max(W,H),hm=(M[id]||(id==='A3'?86:coin?m*.045:41))*v.d/100,K=JSON.stringify([L.x.toFixed(3),L.y.toFixed(3),T.a.toFixed(3),T.b.toFixed(3),wood.map(x=>x.toFixed(2)),hm]);if(K===key)return;key=K;const mp=m*B.s*.75,gx=wrap.clientWidth/2+L.x*mp,gy=wrap.clientHeight/2+L.y*mp;glow.style.background=`radial-gradient(${(U*1.15).toFixed(0)}px at ${gx.toFixed(0)}px ${gy.toFixed(0)}px,rgba(255,226,180,.62),rgba(255,214,160,.2) 45%,rgba(0,0,0,.28) 100%)`;
+    const sx=-L.x*U*.05,sy=U*.022-L.y*U*.03;cv.style.filter=touch?`drop-shadow(${sx.toFixed(0)}px ${sy.toFixed(0)}px 14px rgba(3,8,6,.6))`:`drop-shadow(0 3px 4px rgba(3,8,6,.5)) drop-shadow(${sx.toFixed(0)}px ${sy.toFixed(0)}px ${(U*.035).toFixed(0)}px rgba(3,8,6,.62))`;
+    B.draw({scale:B.s*Math.min(devicePixelRatio||1,2),hmax:hm,nk:1.15*Math.pow(v.d/100,.8),wood:wood.map(x=>x*(coin?1:1.1)),spec:coin?2.1:.42,amb:coin?.2:.24,point:1,P:[W/2+L.x*m*.75,H/2+L.y*m*.75,m*(coin?.42:.45)],R:m*1.15,gain:coin?1.55:2.1,lc:coin?[1,.96,.88]:[1,.9,.76],fc:coin?[.16,.18,.22]:[.1,.1,.12],fdir:[.3,.4,1],yaw:T.a,pitch:T.b});}
   put();raf=requestAnimationFrame(tick);const rs=()=>fit();addEventListener('resize',rs);const io=new IntersectionObserver(e=>on=e[0].isIntersecting);io.observe(wrap);
-  c.tip(touch?'Drag to turn it':'Move the mouse: the lamp follows',touch?'The two sliders move the lamp and the piece.':'Press and drag to turn the piece in your hand.');
+  c.tip(touch?'Drag the piece to turn it':'Point to light it, drag to turn it',touch?'Drag the little ball under it to move the light.':'The light stays where you leave it.');
   c.note(coin?'A live view made from the file, much smaller than the one you download.':'A live view made from the model, much smaller than the one you download.');
-  return {stop(){cancelAnimationFrame(raf);removeEventListener('resize',rs);io.disconnect();const g=cv&&cv.getContext('webgl');g&&g.getExtension('WEBGL_lose_context')&&g.getExtension('WEBGL_lose_context').loseContext();},reset(){R.ta=R.tb=0;v._set.r(0);v._set.d(100);last=performance.now()-2300;}};};
+  return {stop(){cancelAnimationFrame(raf);removeEventListener('resize',rs);io.disconnect();const g=cv&&cv.getContext('webgl');g&&g.getExtension('WEBGL_lose_context')&&g.getExtension('WEBGL_lose_context').loseContext();},reset(){T.view(0);v._set.d(100);mine=false;}};};
 })();

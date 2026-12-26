@@ -1,6 +1,7 @@
 window.CAT=[{"c":"BL1","g":"blender","n":"Carvable","t":"A picture becomes a relief you can carve","u":"https://superhivemarket.com/products/carvable","a":"blender","k":"carvable"},
 {"c":"BL2","g":"blender","n":"Framekeeper","t":"One shot, every format, nothing reframed by hand","u":"","a":"blender","k":"framekeeper"},
 {"c":"BL3","g":"blender","n":"Stairwright","t":"A staircase from one number","u":"","a":"blender","k":"stairwright"},
+{"c":"SM","e":4648797140,"g":"relief","n":"Santa Maddalena","t":"The little church below the Odle peaks, carved from real mountain data","ph":6,"a":"light","k":"santa-maddalena"},
 {"c":"K6","e":4643399091,"g":"relief","n":"Risen Christ Cross","t":"Christ risen, carved in deep relief for Easter","ph":6,"a":"light","k":"risen-christ-cross"},
 {"c":"K7","e":4643402221,"g":"relief","n":"Risen Christ Lily Cross","t":"The risen Christ with Easter lilies","ph":6,"a":"light","k":"risen-christ-lily-cross"},
 {"c":"W1","e":4610042082,"g":"relief","n":"Forest Wolf","t":"A wolf coming out of the pines, in deep relief","ph":6,"a":"light","k":"forest-wolf"},

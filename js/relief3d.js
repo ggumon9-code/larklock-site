@@ -40,7 +40,7 @@
     float g2=vn(vec2(gp.x*.6,gp.y*.02));
     vec3 w=wood*(kind>.5&&kind<1.5?.82:1.);
     vec3 a=pow(w*(.52+.95*g)*(.95+.08*g2),vec3(2.2));a=mix(a,a*a*1.9,.22);
-    if(kind>1.5){vec4 st=texture2D(stamp,vec2(1.-uv.x,uv.y));a*=1.-st.a*.78;}
+    if(kind>1.5){vec4 st=texture2D(stamp,vec2(1.-uv.x,uv.y));a*=1.-st.a*.93;}
     vec3 hv=normalize(l+V);float nh=max(dot(n,hv),0.);
     float sp=(pow(nh,90.)*.8+pow(nh,24.)*.12+pow(nh,20.)*.05)*spec*sh*d;
     float fd=max(dot(n,normalize(fdir)),0.);
@@ -51,10 +51,10 @@
   function stampCanvas(label, asp) {
     const c = document.createElement('canvas'); c.width = 1024; c.height = 1024; const x = c.getContext('2d');
     x.translate(512, 600); x.scale(1 / asp, 1); x.textAlign = 'center'; x.fillStyle = '#000';
-    x.font = '600 64px Cinzel, Georgia, serif'; x.fillText('LARKLOCK', 0, 0);
-    x.font = '500 30px "JetBrains Mono", monospace'; x.fillText(label, 0, 60);
-    x.lineWidth = 3; x.strokeStyle = '#000'; x.beginPath(); x.arc(0, -150, 60, 0, 6.283); x.stroke();
-    x.font = '600 60px Cinzel, Georgia, serif'; x.fillText('L', 0, -128);
+    x.font = '700 92px Cinzel, Georgia, serif'; x.fillText('LARKLOCK', 0, 0);
+    x.font = '600 36px Manrope, system-ui, sans-serif'; x.fillText(label, 0, 66);
+    x.lineWidth = 6; x.strokeStyle = '#000'; x.beginPath(); x.arc(0, -178, 70, 0, 6.283); x.stroke();
+    x.font = '700 76px Cinzel, Georgia, serif'; x.fillText('L', 0, -152);
     return c;
   }
   function Relief3D(cv, url, opt) {

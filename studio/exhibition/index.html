@@ -4,235 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
-<title>The Exhibition · carved by light · Larklock</title>
-<meta name="description" content="Five rooms, five pieces. Scroll and each carving is cut from the blank, oiled and hung on the wall. Hold the lamp and turn it in your hand.">
+<title>The Gallery · CNC reliefs, lit live · Larklock</title>
+<meta name="description" content="Nine CNC reliefs on one gallery wall, a brass lamp over each. Walk along it, move the light, turn a carving in your hand, then open the one you want to cut.">
 <link rel="canonical" href="https://larklock.com/studio/exhibition/">
-<meta name="theme-color" content="#1E140D">
+<meta name="theme-color" content="#0C1310">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Larklock"><meta property="og:url" content="https://larklock.com/studio/exhibition/">
-<meta property="og:title" content="The Exhibition · carved by light · Larklock"><meta property="og:description" content="Five rooms, five pieces. Scroll and each carving is cut from the blank, oiled and hung on the wall. Hold the lamp and turn it in your hand.">
-<meta property="og:image" content="https://larklock.com/og/exhibition.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Holy Family relief in the chapel room of the Larklock exhibition">
+<meta property="og:title" content="The Gallery · CNC reliefs, lit live · Larklock"><meta property="og:description" content="Nine CNC reliefs on one gallery wall, a brass lamp over each. Walk along it, move the light, turn a carving in your hand, then open the one you want to cut.">
+<meta property="og:image" content="https://larklock.com/og/exhibition.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Walnut relief on a green gallery wall under a brass picture lamp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Larklock", "item": "https://larklock.com/"}, {"@type": "ListItem", "position": 2, "name": "Studio", "item": "https://larklock.com/studio/"}, {"@type": "ListItem", "position": 3, "name": "Exhibition", "item": "https://larklock.com/studio/exhibition/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Larklock", "item": "https://larklock.com/"}, {"@type": "ListItem", "position": 2, "name": "Studio", "item": "https://larklock.com/studio/"}, {"@type": "ListItem", "position": 3, "name": "Gallery", "item": "https://larklock.com/studio/exhibition/"}]}</script>
 <meta name="color-scheme" content="only dark"><style>:root{color-scheme:only dark}</style>
-<script>try{var t=location.hash.slice(1),m=/^(light|dark)$/.test(t)?t:(localStorage.getItem('lk-mode')||'dark');document.documentElement.dataset.mode=m}catch(e){}document.documentElement.dataset.light='lamp';document.documentElement.dataset.room='0'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#1E140D;--wall:#2B1D14;--ink:#F3E8D6;--mute:#BFAB8C;--acc:#D6AE6E;--haze:#C99A5E;--line:rgba(243,232,214,.16)}
-:root[data-mode=light]{--bg:#D8C2A4;--wall:#D8C2A4;--ink:#1B140E;--mute:#6A5843;--acc:#8C6A3A;--haze:#F1E2C8;--line:rgba(27,20,14,.16)}
-*{box-sizing:border-box;margin:0}
-html{background:var(--bg)}
-body{color:var(--ink);font:15px/1.6 Manrope,system-ui,sans-serif;background:var(--bg)}
-.mono{font:500 10.5px/1.5 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-.rail{height:100svh}
-.stage{position:fixed;inset:0;overflow:hidden;z-index:0}
-.stage{cursor:grab}:root.grabbing,:root.grabbing *{cursor:grabbing!important}
-/* the wall: smooth, one colour, lit only by the light you choose */
-.wall{position:absolute;inset:0;background:var(--wall)}
-.wall::before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-.dim{position:absolute;inset:0;background:#0A0604;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
-:root[data-mode=light] .dim{background:#3A2818}
-.pool{position:absolute;inset:0;background:radial-gradient(var(--pr,520px) calc(var(--pr,520px)*.92) at var(--px,60%) var(--py,46%),var(--pc,rgba(255,200,140,.34)),transparent 72%);mix-blend-mode:screen;pointer-events:none}
-:root[data-mode=light] .pool{mix-blend-mode:soft-light}
-.win{position:absolute;left:0;top:0;width:34vmax;height:40vmax;opacity:0;pointer-events:none;mix-blend-mode:screen;filter:blur(9px);transform-origin:50% 50%;background:var(--wc,rgba(255,214,160,.55));
- -webkit-mask:linear-gradient(90deg,#000 47%,transparent 47% 53%,#000 53%),linear-gradient(#000 47%,transparent 47% 53%,#000 53%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 47%,transparent 47% 53%,#000 53%),linear-gradient(#000 47%,transparent 47% 53%,#000 53%);mask-composite:intersect}
-:root[data-mode=light] .win{mix-blend-mode:soft-light}
-.haze{position:absolute;inset:0;background:radial-gradient(80% 80% at 58% 48%,var(--haze),transparent 85%);opacity:0;pointer-events:none;z-index:3}
-.vig{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(130% 100% at 55% 48%,transparent 50%,rgba(14,8,4,.6) 100%)}
-:root[data-mode=light] .vig{background:radial-gradient(130% 100% at 55% 48%,transparent 60%,rgba(70,48,24,.2) 100%)}
-canvas.dust{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.bulb{position:absolute;left:0;top:0;width:0;height:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .6s}
-.bulb i{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}
-.bulb .halo{width:340px;height:340px;background:radial-gradient(closest-side,rgba(255,214,160,.26),rgba(255,190,120,.08) 45%,transparent);mix-blend-mode:screen}
-.bulb .core{width:16px;height:16px;background:radial-gradient(closest-side,#fffaf0,#ffe1b0 45%,rgba(255,200,130,0));box-shadow:0 0 18px 6px rgba(255,214,160,.55)}
-.bulb .flame{display:none;width:12px;height:26px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform:translate(-50%,-78%);background:radial-gradient(60% 55% at 50% 72%,#fff7e0,#ffcf6a 40%,#ff8a2a 70%,rgba(255,100,20,0));box-shadow:0 0 22px 8px rgba(255,150,60,.45);transform-origin:50% 100%}
-:root[data-light=lamp] .bulb,:root[data-light=candle] .bulb{opacity:1}
-:root[data-light=candle] .bulb .core{display:none}:root[data-light=candle] .bulb .flame{display:block}
-:root[data-light=candle] .bulb .halo{width:260px;height:260px;background:radial-gradient(closest-side,rgba(255,170,80,.30),rgba(255,140,60,.08) 50%,transparent)}
-:root[data-mode=light] .bulb .halo{mix-blend-mode:soft-light}
-.piece{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;visibility:hidden;pointer-events:none}
-.piece.live{visibility:visible}
-.vis{position:absolute;left:var(--vx,61%);top:50%;transform:translate(-50%,-50%);will-change:transform,opacity}
-.vis canvas.rl{display:block;height:min(78vh,880px);width:auto}
-.vis .ruler{position:absolute;right:-46px;top:0;bottom:0;width:28px;border-left:1px solid var(--acc);background:repeating-linear-gradient(to top,var(--acc) 0 1px,transparent 1px 10%) left/8px 100% no-repeat,repeating-linear-gradient(to top,var(--acc) 0 1px,transparent 1px 2%) left/4px 100% no-repeat;opacity:.75}
-.vis .ruler span{position:absolute;left:12px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left center;white-space:nowrap;font:500 10px "JetBrains Mono";letter-spacing:.16em;color:var(--acc)}
-.vis .tags{position:absolute;left:0;right:0;top:-30px;display:flex;justify-content:space-between}
-.coaster{width:min(62vh,560px);aspect-ratio:1;border-radius:50%;box-shadow:0 30px 60px -20px rgba(20,10,4,.65),0 0 0 6px rgba(233,210,172,.95),0 0 0 7px rgba(120,80,40,.4);overflow:hidden;position:relative;background:#e9d2ac}
-.coaster canvas{width:100%;height:100%;display:block}
-.cap{position:absolute;left:7vw;top:47%;transform:translateY(-50%);width:min(30vw,440px);pointer-events:auto;cursor:auto;will-change:transform,opacity}
-.cap .no{font:italic 600 clamp(40px,5vw,72px)/1 "Cormorant Garamond",serif;color:var(--acc);display:block;margin-bottom:10px}
-.cap h2{font:600 clamp(34px,4.2vw,64px)/1.02 Cinzel,serif;letter-spacing:.03em;margin:0 0 14px}
-.cap .sub{font:italic 500 clamp(19px,1.6vw,24px)/1.35 "Cormorant Garamond",serif;color:var(--acc);margin-bottom:22px}
-.cap dl{display:grid;grid-template-columns:78px 1fr;gap:5px 14px;font-size:14px;margin-bottom:26px}
-.cap dt{font:500 10px/2.1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
-.cap dd{margin:0}
-.buy{display:inline-block;background:var(--acc);color:#1d130b;padding:15px 24px;font:600 12px Manrope;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
-:root[data-mode=light] .buy{background:#1B140E;color:#F3E8D6}
-.more{margin-left:16px;color:var(--ink);font:600 12px Manrope;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:3px}
-.note{margin-top:14px;font-size:12px;color:var(--mute)}
-.cards{display:flex;gap:2.2vw;align-items:flex-end}
-.cards a{display:block;width:min(15vw,230px);text-decoration:none;color:var(--ink);cursor:pointer;pointer-events:auto}
-.cards img{display:block;width:100%;box-shadow:0 30px 50px -24px rgba(0,0,0,.6)}
-.cards span{display:block;margin-top:10px}
-header{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;pointer-events:none}
-header>*{pointer-events:auto}
-.brand{display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none}
-.brand b{font:600 13px Cinzel,serif;letter-spacing:.42em}
-.brand circle{stroke:var(--acc)}.brand text{fill:var(--acc)}
-.tools{display:flex;gap:10px;align-items:center}
-.mode,.exit{display:inline-flex;align-items:center;gap:7px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:transparent;color:var(--ink);border-radius:999px;padding:9px 15px;font:600 10.5px Manrope;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;min-height:40px}
-.mode svg{width:14px;height:14px}.mode .n{display:none}:root[data-mode=light] .mode .d{display:none}:root[data-mode=light] .mode .n{display:inline-flex}.mode span{display:inline-flex;gap:6px;align-items:center}
-nav.index{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:14px;text-align:right}
-nav.index a{color:var(--mute);text-decoration:none;font:500 10px "JetBrains Mono";letter-spacing:.18em;text-transform:uppercase;display:flex;gap:10px;justify-content:flex-end;align-items:center;transition:color .4s}
-nav.index a i{font:italic 600 18px "Cormorant Garamond";letter-spacing:0;width:26px;text-align:center}
-nav.index a span{opacity:0;transform:translateX(6px);transition:opacity .4s,transform .4s}
-nav.index:hover a span,nav.index a.on span{opacity:1;transform:none}
-nav.index a.on{color:var(--ink)}nav.index a.on i{color:var(--acc)}
-/* the light bar: how you play with the light */
-#bar{position:fixed;left:7vw;bottom:calc(26px + env(safe-area-inset-bottom));z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;max-width:min(54vw,760px);transition:opacity .6s,transform .6s}
-#bar.off{opacity:0;transform:translateY(10px);pointer-events:none}
-#bar .grp{display:flex;align-items:center;gap:4px}
-#bar .lab{font:500 9.5px "JetBrains Mono";letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-right:8px;min-width:50px}
-#bar button{font:600 10.5px Manrope;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;min-height:36px;transition:background .3s,border-color .3s,color .3s}
-#bar button:hover{border-color:var(--acc)}
-#bar button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1d130b}
-:root[data-mode=light] #bar button[aria-pressed=true]{background:#1B140E;border-color:#1B140E;color:#F3E8D6}
-#bar button.sw{width:26px;min-height:26px;height:26px;padding:0;border-radius:50%;background:var(--c);border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
-#bar button.sw[aria-pressed=true]{background:var(--c);border-color:var(--ink)}
-#bar .hint{flex-basis:100%;font:italic 500 17px/1.3 "Cormorant Garamond",serif;color:var(--acc);min-height:22px}
-#pre{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;transition:opacity 1.2s ease}
-#pre .c{text-align:center;color:var(--ink);padding:26px 40px;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 80%,transparent),transparent)}
-#pre .num{font:600 clamp(72px,12vw,170px)/1 Cinzel,serif;font-variant-numeric:tabular-nums}
-#pre .num small{font-size:.3em;letter-spacing:.1em;margin-left:.12em;color:var(--acc)}
-#pre.done{opacity:0}
-@media (max-width:760px){
- header{padding:12px 14px}.brand b{display:none}
- .vis{left:50%!important;top:36%}
- .vis canvas.rl{height:47svh}
- .vis .ruler{right:-28px;width:18px}
- .coaster{width:66vw}
- .cap{left:20px;right:20px;top:auto;bottom:calc(20px + env(safe-area-inset-bottom));transform:none;width:auto}
- .cap .no{font-size:30px;margin-bottom:2px}.cap h2{font-size:28px;margin-bottom:4px}.cap .sub{font-size:17px;margin-bottom:12px}.cap dl{display:none}
- nav.index{right:10px;top:64px;transform:none;flex-direction:row;gap:4px}nav.index a span{display:none}nav.index a i{font-size:15px;width:20px}
- .cards{gap:3vw}.cards a{width:28vw}
- #bar{left:14px;right:14px;max-width:none;top:calc(36svh + 23.5svh + 16px);bottom:auto;gap:8px 12px;justify-content:center}
- #bar .lab{display:none}#bar button{padding:7px 10px;font-size:9.5px;letter-spacing:.12em;min-height:32px}
- #bar .hint{text-align:center;font-size:15px}
- .vis .tags{top:-20px;left:-8px;right:-8px}.vis .tags .mono{font-size:9px;letter-spacing:.12em}
-}
-
-/* v3: rooms in colour, a flood of light between them, giant words, the light you drag */
-.wall,.flood{transition:none}
-.flood{position:absolute;inset:0;opacity:0;will-change:clip-path}
-.edge{position:absolute;left:0;right:0;top:0;height:120px;opacity:0;pointer-events:none;background:linear-gradient(180deg,transparent 0 44%,rgba(255,196,120,.0) 44%,rgba(255,210,150,.55) 50%,rgba(255,170,90,.0) 58%,transparent);mix-blend-mode:screen;filter:blur(2px)}
-:root[data-mode=light] .edge{mix-blend-mode:multiply;background:linear-gradient(180deg,transparent 44%,rgba(140,100,50,.45) 50%,transparent 58%)}
-.word{position:absolute;left:50%;top:50%;z-index:0;white-space:nowrap;pointer-events:none;font:700 calc(118vw / var(--n)) /1 Cinzel,serif;letter-spacing:.02em;color:rgba(255,236,210,.045);-webkit-text-stroke:1.2px rgba(214,174,110,.28);will-change:transform,opacity}
-:root[data-mode=light] .word{color:rgba(60,40,20,.05);-webkit-text-stroke:1.2px rgba(120,86,46,.30)}
-.tilt{position:relative;transform-style:preserve-3d;will-change:transform}
-.shav{position:absolute;pointer-events:none;will-change:transform;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
-.shav.back{z-index:-1;opacity:.85}
-.shav.front{z-index:3}
-.vis{pointer-events:auto;touch-action:none}
-.piece[data-k=laser] .vis,.piece[data-k=end] .vis{touch-action:auto}
-#orb{position:fixed;left:0;top:0;z-index:9;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .5s}
-#orb i{position:absolute;left:0;top:0;border-radius:50%;transform:translate(-50%,-50%)}
-#orb .ring{width:58px;height:58px;border:1.5px solid rgba(255,232,196,.9);box-shadow:0 0 24px rgba(255,200,130,.45),inset 0 0 14px rgba(255,200,130,.25)}
-#orb .ring2{width:58px;height:58px;border:1px solid rgba(255,232,196,.6);animation:pulse 2.2s ease-out infinite}
-@keyframes pulse{from{width:58px;height:58px;opacity:.9}to{width:120px;height:120px;opacity:0}}
-:root.touched #orb .ring2{animation:none;opacity:0}
-:root[data-mode=light] #orb .ring{border-color:rgba(60,36,14,.8);box-shadow:0 0 18px rgba(255,255,255,.6)}
-#chip{position:fixed;left:0;top:0;z-index:9;pointer-events:none;font:600 10px Manrope;letter-spacing:.2em;text-transform:uppercase;color:#1d130b;background:var(--acc);padding:7px 11px;border-radius:999px;white-space:nowrap;transition:opacity .5s;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-:root.touched #chip{opacity:0}
-:root:not([data-room="0"]):not([data-room="1"]):not([data-room="3"]) #chip{opacity:0}
-.bulb .core{display:none}
-#next{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;border:0;background:transparent;color:var(--mute);font:500 10px "JetBrains Mono";letter-spacing:.2em;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:40px}
-#next svg{width:16px;height:16px;animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(4px)}}
-:root[data-room="4"] #next{opacity:0;pointer-events:none}
-@media (max-width:760px){#next{left:auto;right:14px;transform:none}#next span{display:none}.word{top:34%}#chip{font-size:9px}}
-.bit{position:absolute;left:0;top:0;height:34%;width:auto;z-index:4;opacity:0;pointer-events:none;transform-origin:50% 100%;filter:drop-shadow(0 0 6px rgba(255,220,170,.35))}
-.stagelab{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);white-space:nowrap;color:var(--acc);min-height:14px}
-@media (prefers-reduced-motion:reduce){html{scroll-snap-type:y proximity}*{transition:none!important}}
-.plate{position:absolute;inset:0;overflow:hidden;background-repeat:no-repeat;opacity:0;pointer-events:none;will-change:opacity}
-.plate::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,8,4,.8) 0,rgba(14,8,4,.5) 30%,rgba(14,8,4,0) 50%),linear-gradient(0deg,rgba(14,8,4,.6) 0,transparent 24%)}
-@media (max-width:760px){.plate::after{background:linear-gradient(0deg,rgba(14,8,4,.88) 0,rgba(14,8,4,.62) 42%,transparent 64%),linear-gradient(180deg,rgba(14,8,4,.5) 0,transparent 14%)}}
-:root.installed,:root.installed[data-mode=light]{--ink:#F3E8D6;--mute:#CDB898;--acc:#D6AE6E;--line:rgba(243,232,214,.2)}
-:root.installed[data-mode=light] .buy{background:#F3E8D6;color:#1B140E}
-:root.installed[data-mode=light] #bar button[aria-pressed=true]{background:#F3E8D6;border-color:#F3E8D6;color:#1B140E}
-.ruler{transition:opacity .6s}.pourpt{position:absolute;width:0;height:0;pointer-events:none}.vis canvas.r3{position:absolute;left:-15%;top:-15%;width:130%;height:130%;opacity:0;pointer-events:none}@media (max-width:760px){.stagelab{bottom:auto;top:-30px}:root.installed .stagelab{opacity:0}}:root.installed .ruler{opacity:0!important}
-.word{display:none!important}
-.plate.room{background-size:cover;background-position:58% 62%}
-.night{position:absolute;inset:0;background:#070403;opacity:0;pointer-events:none}
-.cap h2.rv{background:linear-gradient(100deg,var(--ink) 0,var(--ink) calc(var(--rv)*100% - 14%),#FFE2B0 calc(var(--rv)*100% - 5%),rgba(255,226,176,.0) calc(var(--rv)*100% + 3%));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-#orb .core{width:18px;height:18px;background:radial-gradient(circle,#FFF6E4 0,#FFD9A0 40%,rgba(255,190,110,0) 72%);box-shadow:0 0 30px 8px rgba(255,200,120,.45)}
-#orb .ring,:root[data-mode=light] #orb .ring{width:46px;height:46px;border:1px solid rgba(255,226,180,.55);box-shadow:0 0 22px rgba(255,200,130,.35)}
-#chip{background:rgba(20,12,7,.55);color:#F3E2C6;border:1px solid rgba(255,226,180,.25);backdrop-filter:blur(6px);box-shadow:none}
-#bar:not(.open) .grp{display:none}
-#bar button.studio{display:inline-flex;align-items:center;gap:10px;background:rgba(20,12,7,.45);border-color:rgba(255,226,180,.3);color:#F3E2C6;backdrop-filter:blur(6px)}
-#bar button.studio i{width:7px;height:7px;border-radius:50%;background:#FFD9A0;box-shadow:0 0 10px 3px rgba(255,200,120,.55)}
-#bar.open button.studio{background:rgba(255,226,180,.14)}
-#bar button.sw[aria-pressed=true]{background:var(--c)!important;border-color:var(--ink)}
-:root.installed #bar button.sw[aria-pressed=true]{border-color:#F3E8D6}
-@media (min-width:761px){.piece[data-k=tool] .vis{top:53%}.piece[data-k=tool] .vis canvas.rl{height:min(62vh,700px)}}
-.piece[data-k=end] .cards img{padding:7px;background:linear-gradient(145deg,#3a2718,#1a100a 55%,#2b1c11);box-shadow:inset 0 0 0 1px rgba(255,214,160,.18),0 2px 0 rgba(255,214,160,.08),0 34px 46px -18px rgba(0,0,0,.85),0 0 60px rgba(255,190,120,.10);filter:brightness(.92) contrast(1.04)}
-.piece[data-k=end] .cards a{transition:transform .5s}.piece[data-k=end] .cards a:hover{transform:translateY(-4px)}
-.piece[data-k=end] .cards span{color:#D8C2A4}
-#pre.cloud{background:radial-gradient(ellipse at 50% 45%,#1d130c 0,#0a0604 70%)}
-#pre #cloud{position:absolute;inset:0;width:100%;height:100%}
-#pre.cloud .c{position:absolute;left:0;right:0;bottom:7vh;background:none;padding:0}
-#pre.cloud .num{font-size:clamp(34px,4vw,54px);color:#F3E2C6}
-#pre.cloud .mono{color:#C9A77A}
-#pre.quick{transition-duration:.6s}
-.notes{position:absolute;inset:0;pointer-events:none;z-index:3}
-.notes svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.notes svg{transition:opacity .4s}.notes:not(.on) svg{opacity:0}
-.notes path{fill:none;stroke:#F0CE94;stroke-width:.38;stroke-dasharray:1;stroke-dashoffset:1;opacity:.95;filter:drop-shadow(0 0 1.5px rgba(0,0,0,.6));transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1) var(--d),opacity .4s}
-.notes circle{fill:#FFE7BC;opacity:0;transition:opacity .4s var(--d);filter:drop-shadow(0 0 3px rgba(255,210,140,.9))}
-.notes .nl{position:absolute;transform:translateY(-50%) scale(var(--inv,1));transform-origin:left center;width:190px;white-space:normal;padding:7px 11px 8px;border-radius:7px;background:rgba(16,10,6,.66);backdrop-filter:blur(5px);border:1px solid rgba(255,226,180,.16);opacity:0;transition:opacity .6s var(--d),transform .6s var(--d);font:500 10px/1.35 "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;color:#F3E2C6;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.notes .nl b{display:block;font:italic 600 17px/1.1 "Cormorant Garamond",serif;letter-spacing:0;text-transform:none;color:#FFE2B0}
-.notes .nl.r{left:112%}.notes .nl.l{right:112%;text-align:right;transform-origin:right center}
-.notes.on path{stroke-dashoffset:0}.notes.on circle{opacity:1}.notes.on .nl{opacity:1;transform:translateY(-50%) scale(var(--inv,1))}
-.notes:not(.on) path,.notes:not(.on) circle,.notes:not(.on) .nl{transition-delay:0s;transition-duration:.25s}
-</style>
-</head>
+/* one long panelled wall, painted green, a brass lamp over every piece. You walk along it; the lamp you reach comes on. */
+:root{--ink:#F4EBDB;--mut:#C9C7B4;--gold:#E9C27A}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#0C1310;color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#view{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#view.grab{cursor:grabbing}
+#stage{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
+#track{position:absolute;left:0;top:0;height:0;will-change:transform}
+.wall,.floor{position:absolute;pointer-events:none;background-repeat:repeat-x}
+.wall{background-image:url(/media/plates/gal_off.webp)}.floor{background-image:url(/media/plates/gal_floor_off.webp)}
+.bay{position:absolute;top:0;width:0;height:0}
+.bay i{position:absolute;pointer-events:none;opacity:0;background-size:100% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}
+.bay .on{background-image:url(/media/plates/gal_on.webp)}.bay .fl{background-image:url(/media/plates/gal_floor_on.webp)}
+.bay canvas{position:absolute;transform:translate(-50%,-50%);opacity:0;transition:opacity .8s}
+.lab{position:absolute;transform:translateX(-50%);width:max-content;max-width:min(92vw,560px);text-align:center;opacity:0}
+.lab h2{font:600 clamp(23px,3.5vh,34px)/1.1 Cinzel,serif;letter-spacing:.03em;text-wrap:balance}
+.lab p{color:var(--mut);margin:6px 0 14px;font-size:clamp(15px,1.9vh,17px)}
+.lab .b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lab a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;text-decoration:none;font-weight:700;font-size:15px;transition:background .25s}
+.lab .see{background:var(--gold);color:#17251F}.lab .see:hover{background:#F6D797}.lab .et{border:1px solid rgba(244,235,219,.45)}.lab .et:hover{background:rgba(244,235,219,.12)}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 26px 26px;pointer-events:none;background:linear-gradient(rgba(10,17,14,.92),rgba(10,17,14,.7) 55%,transparent)}header>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 14px Cinzel,serif;letter-spacing:.24em}.brand i{width:34px;height:34px;border:1px solid rgba(244,235,219,.6);border-radius:50%;display:grid;place-items:center;font:600 17px Cinzel;letter-spacing:0}
+.how{color:var(--mut);font-size:15px;pointer-events:none}
+.links{display:flex;gap:22px}.links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0}.links a:hover{color:var(--gold)}
+.ar{position:fixed;top:44%;z-index:4;width:58px;height:58px;margin-top:-29px;border-radius:50%;border:1px solid rgba(244,235,219,.35);background:rgba(8,16,13,.5);backdrop-filter:blur(6px);cursor:pointer;font-size:22px;transition:background .25s,opacity .3s}.ar:hover{background:rgba(233,194,122,.9);color:#17251F}.ar:disabled{opacity:.2;pointer-events:none}
+#prev{left:22px}#nx{right:22px}
+#ctl{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;white-space:nowrap}
+#cnt{position:fixed;left:28px;bottom:32px;z-index:4;display:flex;align-items:center;gap:2px}#cnt button{width:30px;height:44px;border:0;background:none;cursor:pointer;padding:0}#cnt button:before{content:"";display:block;height:3px;margin:0 3px;border-radius:2px;background:rgba(244,235,219,.32);transition:background .3s}#cnt button[aria-current=true]:before{background:var(--gold)}#cnt button:hover:before{background:var(--ink)}
+#tip{position:fixed;right:28px;bottom:42px;z-index:4;color:var(--mut);font-size:15px}
+#in{position:fixed;inset:0;z-index:3;display:grid;place-items:center;text-align:center;pointer-events:none;background:#0C1310;transition:opacity 1.4s,background 1.4s}#in.go{background:rgba(12,19,16,0)}#in.off{opacity:0}
+#in p{font:600 clamp(40px,7vw,104px)/1 Cinzel,serif;letter-spacing:.04em}#in em{display:block;font:italic 500 .4em/1.2 "Cormorant Garamond",serif;color:var(--gold);letter-spacing:0;margin-top:.3em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:1180px){.how,#tip{display:none}}
+@media (max-width:760px){header{padding:12px 16px}.brand{letter-spacing:.14em;font-size:13px}.links a:first-child{display:none}.ar{width:48px;height:48px;top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 92px);margin:0}#prev{left:12px}#nx{right:12px}#cnt{display:none}.lab a{padding:0 17px}}
+@media (prefers-reduced-motion:reduce){#in{display:none}}
+</style></head>
 <body>
-<div class="stage" id="stage">
- <div class="wall" id="wall"></div><div class="flood" id="flood"></div><div class="edge" id="edge"></div><div class="win" id="win"></div><div class="pool" id="pool"></div><div class="dim" id="dim"></div>
- <section class="piece" data-name="Holy Family" data-stamp="R · 09 · HOLY FAMILY · WALNUT" data-c="#3A1216" data-cl="#EBD5CB" data-k="relief" data-src="/media/d9_nm.webp" data-hmax="54" data-cut="1" data-room="/media/plates/PW_warsztat_4.webp" data-notes="[[0.47, 0.13, &quot;Star&quot;, &quot;cut with the ⅛ in ball nose&quot;], [0.78, 0.5, &quot;Joseph’s beard&quot;, &quot;finishing pass · 0.3 mm stepover&quot;], [0.53, 0.66, &quot;Depth&quot;, &quot;¾ in or 1½ in, both in the download&quot;], [0.5, 0.97, &quot;Flat rim&quot;, &quot;9 × 12 in · 232 × 311 mm&quot;]]" data-plate="/media/plates/PW_kaplica_v.webp" data-video="/media/plates/PW_kaplica_v.mp4" data-niche="833,292,390,1043,348,1280,720" data-fill=".62"><div class="word" style="--n:4.68">FAMILY</div><div class="vis"><div class="tilt"><img class="bit" src="/media/bit/bit.png" alt=""><canvas class="r3" aria-hidden="true"></canvas><canvas class="rl" aria-label="Holy Family relief in walnut, lit live from its height map"></canvas><div class="ruler"><span>311 mm</span></div><p class="stagelab mono"></p></div></div>
-  <div class="cap"><span class="no">I</span><h2>Holy Family</h2><p class="sub">An arched panel, carved from one height map.</p><dl><dt>Size</dt><dd>9 × 12 in · 232 × 311 mm</dd><dt>Depth</dt><dd>¾ in or 1½ in, both in the download</dd><dt>Files</dt><dd>STL · 16-bit height map · DXF + SVG</dd></dl><a class="buy" href="https://larklock.etsy.com/listing/4611295251">Buy on Etsy</a><a class="more" href="/shop/holy-family-nativity/">The piece</a></div></section>
- <section class="piece" data-name="Rococo Nativity" data-stamp="R · 03 · ROCOCO NATIVITY · WALNUT" data-c="#0E1A30" data-cl="#D6DEE8" data-k="relief" data-src="/media/a3_nm.webp" data-hmax="31" data-cut="1" data-room="/media/plates/PW_warsztat_4.webp" data-notes="[[0.51, 0.04, &quot;Shell crest&quot;, &quot;the frame is carved with the scene&quot;], [0.8, 0.3, &quot;Finishing&quot;, &quot;⅛ in ball nose&quot;], [0.25, 0.55, &quot;The Holy Family&quot;, &quot;scene and frame from one height map&quot;], [0.51, 0.95, &quot;Scroll foot&quot;, &quot;14.4 × 24 in · 366 × 616 mm&quot;]]" data-plate="/media/plates/PW_salon_v.webp" data-video="/media/plates/PW_salon_v.mp4" data-niche="640,212,280,476,352,1280,720" data-fill="1.02"><div class="word" style="--n:6.24">NATIVITY</div><div class="vis"><div class="tilt"><img class="bit" src="/media/bit/bit.png" alt=""><canvas class="r3" aria-hidden="true"></canvas><canvas class="rl" aria-label="Rococo Nativity relief in walnut, lit live from its height map"></canvas><div class="ruler"><span>616 mm</span></div><p class="stagelab mono"></p></div></div>
-  <div class="cap"><span class="no">II</span><h2>Rococo Nativity</h2><p class="sub">A shaped frame of shell and scrolls around the stable.</p><dl><dt>Size</dt><dd>14.4 × 24 in · 366 × 616 mm</dd><dt>Depth</dt><dd>¾ in or 1½ in</dd><dt>Files</dt><dd>STL · 16-bit height map</dd></dl><a class="buy" href="https://larklock.etsy.com/listing/4622295286">Buy on Etsy</a></div></section>
- <section class="piece" data-name="Laser coasters" data-c="#4E2E12" data-cl="#EED9B4" data-k="laser" data-cut="1" data-room="/media/plates/PW_laser_2.webp" data-roompos="30% 60%"><div class="word" style="--n:3.90">LASER</div><div class="vis"><div class="coaster"><canvas id="burn" aria-label="The laser file burning into maple, simulated"></canvas></div></div>
-  <div class="cap"><span class="no">III</span><h2>Laser coasters</h2><p class="sub">The file you download, burned into maple in one pass.</p><dl><dt>Size</dt><dd>4 in coasters · 3 in ornaments</dd><dt>Lasers</dt><dd>diode &amp; CO₂ one pass · fiber 3D depth</dd><dt>Sets</dt><dd>Santa &amp; Friends · Woodland &amp; Nativity · Collection of 12</dd></dl><a class="buy" href="/shop/#d-laser">See the three sets</a><p class="note">Simulated from the included file, not a photo. Move across it to guide the laser.</p></div></section>
- <section class="piece" data-name="Carvable" data-c="#0F2B2A" data-cl="#D2DFDA" data-k="tool" data-src="/media/d9_nm.webp" data-hmax="54" data-wipe="1" data-room="/media/plates/PW_biurko_4.webp" data-roompos="70% 70%"><div class="word" style="--n:6.24">CARVABLE</div><div class="vis" style="--vx:62%"><div class="tilt"><div class="tags"><span class="mono">Height map in</span><span class="mono">Relief out</span></div><canvas class="rl" aria-label="The Holy Family height map turning into a carved relief, as Carvable does it"></canvas></div></div>
-  <div class="cap"><span class="no">IV</span><h2>Carvable</h2><p class="sub">The Blender add-on behind every relief in this room. Grey in, wood out.</p><dl><dt>Does</dt><dd>Image or height map → exact bas-relief</dd><dt>Checks</dt><dd>what your router bit can really carve</dd><dt>Where</dt><dd>Superhive · Blender 4.5 – 5.2</dd></dl><a class="buy" href="https://superhivemarket.com/products/carvable">Get it on Superhive</a></div></section>
- <section class="piece" data-name="The collection" data-c="#1E140D" data-cl="#D8C2A4" data-k="end" data-room="/media/plates/PW_galeria_1.webp" data-roompos="60% 50%"><div class="word" style="--n:6.24">LARKLOCK</div><div class="vis" style="--vx:62%"><div class="cards"><a href="/shop/holy-family-nativity/"><img src="/media/card_d9.jpg" alt=""><span class="mono">R · 09 Holy Family</span></a><a href="/shop/rococo-nativity/"><img src="/media/card_a3.jpg" alt=""><span class="mono">R · 03 Rococo Nativity</span></a><a href="/shop/santa-and-friends-coasters/"><img src="/media/card_laser_SF.jpg" alt=""><span class="mono">L · 01 Santa &amp; Friends</span></a></div></div>
-  <div class="cap"><span class="no">V</span><h2>Carved by light</h2><p class="sub">Every relief here is lit from the height map you download.</p><a class="buy" href="/studio/#collection">Browse the collection</a><a class="more" href="/studio/">Back to the studio</a></div></section>
- <canvas class="dust" id="dust"></canvas>
- <div class="haze" id="haze"></div><div class="vig"></div>
- <div class="bulb" id="bulb"><i class="halo"></i><i class="core"></i><i class="flame" id="flame"></i></div>
-</div>
-<header>
- <a class="brand" href="/studio/"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none"/><text x="20.5" y="27.5" text-anchor="middle" font-family="Cinzel" font-weight="600" font-size="21">L</text></svg><b>LARKLOCK · EXHIBITION</b></a>
- <div class="tools"><button class="mode" type="button" aria-pressed="false"><span class="d"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 2h6l-1.5 6h-3z"/><path d="M8 8v5M5 14h6"/></svg>Lamp</span><span class="n"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/></svg>Day</span></button><a class="exit" href="/studio/">Exit</a></div>
-</header>
-<nav class="index" id="index" aria-label="Rooms"></nav>
-<div id="orb" aria-hidden="true"><i class="ring2"></i><i class="ring"></i><i class="core"></i></div><div id="chip" aria-hidden="true">Drag the light</div>
-<button id="next" type="button" aria-label="Next room"><span>Next room</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6l5 5 5-5"/></svg></button>
-<div id="bar" class="off" role="group" aria-label="Light the carving">
- <button type="button" class="studio" id="studio" aria-expanded="false" aria-controls="bar"><i></i>Studio</button>
- <div class="grp"><span class="lab">Light</span><button type="button" data-m="lamp" aria-pressed="true">Hand lamp</button><button type="button" data-m="candle" aria-pressed="false">Candle</button><button type="button" data-m="sun" aria-pressed="false">Sun</button><button type="button" data-m="rake" aria-pressed="false">Raking</button></div>
- <div class="grp"><span class="lab" id="woodname">Walnut</span><button type="button" class="sw" data-w="Walnut" style="--c:#6E4B36" aria-label="Walnut" aria-pressed="true"></button><button type="button" class="sw" data-w="Oak" style="--c:#94703F" aria-label="Oak" aria-pressed="false"></button><button type="button" class="sw" data-w="Cherry" style="--c:#8E4A2C" aria-label="Cherry" aria-pressed="false"></button><button type="button" class="sw" data-w="Maple" style="--c:#C29E6A" aria-label="Maple" aria-pressed="false"></button></div>
- <div class="grp"><span class="lab">Depth</span><button type="button" data-d=".5" aria-pressed="false">¾ in</button><button type="button" data-d="1" aria-pressed="true">1½ in</button></div>
- <p class="hint" id="hint" aria-live="polite"></p>
-</div>
-<div id="pre"><canvas id="cloud" aria-hidden="true"></canvas><div class="c"><p class="mono">Every carving here begins as a height map</p><div class="num"><span id="mm">0.0</span><small>mm</small></div><p class="mono">of 14.0 · the file you download</p></div></div>
-<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0">The Larklock Exhibition, carved by light</h1>
-<main id="rails"></main>
-<script src="/js/relight2.js?v=7dbbbb4c"></script><script src="/js/relief3d.js?v=655299be"></script>
-<script src="/js/mode.js?v=e6e0b1ab"></script>
-<script src="/js/wystawa3.js?v=1459c542"></script>
-</body>
-</html>
+<header><a class="brand" href="/studio/"><i>L</i>LARKLOCK</a><span class="how">Point to light a piece. Drag it to turn it. Click it to step closer.</span><nav class="links" aria-label="Main"><a href="/studio/">Studio</a><a href="/shop/">Everything we make</a></nav></header>
+<main id="view"><h1 class="sr">The Larklock Gallery: CNC reliefs, lit live</h1><div id="stage"><div id="track"><div class="wall"></div><div class="floor"></div>
+<article class="bay" data-c="D9" aria-label="Holy Family Nativity"><i class="on"></i><i class="fl"></i><div class="hang"></div>
+ <div class="lab"><h2>Holy Family Nativity</h2><p>9.1 × 12.2 in · CNC relief file</p><div class="b"><a class="see" href="/shop/holy-family-nativity/">Open this piece</a><a class="et" href="https://larklock.etsy.com/listing/4611295251" target="_blank" rel="noopener">Buy on Etsy ↗</a></div></div></article>
+<article class="bay" data-c="W1" aria-label="Forest Wolf"><i class="on"></i><i class="fl"></i><div class="hang"></div>
+ <div class="lab"><h2>Forest Wolf</h2><p>8.6 × 12 in · CNC relief file</p><div class="b"><a class="see" href="/shop/forest-wolf/">Open this piece</a><a class="et" href="https://larklock.etsy.com/listing/4610042082" target="_blank" rel="noopener">Buy on Etsy ↗</a></div></div></article>
+<article class="bay" data-c="SM" aria-label="Santa Maddalena"><i class="on"></i><i class="fl"></i><div class="hang"></div>
+ <div class="lab"><h2>Santa Maddalena</h2><p>12 × 9 in · CNC relief file</p><div class="b"><a class="see" href="/shop/santa-maddalena/">Open this piece</a><a class="et" href="https://larklock.etsy.com/listing/4648797140" target="_blank" rel="noopener">Buy on Etsy ↗</a></div></div></article>
+<article class="bay" data-c="A3" aria-label="Rococo Nativity"><i class="on"></i><i class="fl"></i><div class="hang"></div>
+ <div class="lab"><h2>Rococo Nativity</h2><p>14.4 × 24 in · CNC relief file</p><div class="b"><a class="see" href="/shop/rococo-nativity/">Open this piece</a><a class="et" href="https://larklock.etsy.com/listing/4622295286" target="_blank" rel="noopener">Buy on Etsy ↗</a></div></div></article>
+<article class="bay" data-c="D10" aria-label="Angel of Light"><i class="on"></i><i class="fl"></i><div class="hang"></div>
+ <div class="lab"><h2>Angel of Light</h2><p>8.9 × 11.6 in · CNC relief file</p><div class="b"><a class="see" href="/shop/angel-of-light/">Open this piece</a><a class="et" href="https://larklock.etsy.com/listing/4614225697" target="_blank" rel="noopener">Buy on Etsy ↗</a></div></div></article>
+<article class="bay" data-c="K7" aria-label="Risen Christ Lily Cross"><i class="on"></i><i class="fl"></i><div class="hang"></div>
+ <div class="lab"><h2>Risen Christ Lily Cross</h2><p>8.6 × 12 in · CNC relief file</p><div class="b"><a class="see" href="/shop/risen-christ-lily-cross/">Open this piece</a><a class="et" href="https://larklock.etsy.com/listing/4643402221" target="_blank" rel="noopener">Buy on Etsy ↗</a></div></div></article>
+<article class="bay" data-c="D8" aria-label="Praying Hands Cross"><i class="on"></i><i class="fl"></i><div class="hang"></div>
+ <div class="lab"><h2>Praying Hands Cross</h2><p>8.1 × 12 in · CNC relief file</p><div class="b"><a class="see" href="/shop/praying-hands-cross/">Open this piece</a><a class="et" href="https://larklock.etsy.com/listing/4610801366" target="_blank" rel="noopener">Buy on Etsy ↗</a></div></div></article>
+<article class="bay" data-c="K6" aria-label="Risen Christ Cross"><i class="on"></i><i class="fl"></i><div class="hang"></div>
+ <div class="lab"><h2>Risen Christ Cross</h2><p>8.7 × 12 in · CNC relief file</p><div class="b"><a class="see" href="/shop/risen-christ-cross/">Open this piece</a><a class="et" href="https://larklock.etsy.com/listing/4643399091" target="_blank" rel="noopener">Buy on Etsy ↗</a></div></div></article>
+<article class="bay" data-c="OK" aria-label="Christmas Ornament Set"><i class="on"></i><i class="fl"></i><div class="hang"></div>
+ <div class="lab"><h2>Christmas Ornament Set</h2><p>six rounds, about 3.7 in · CNC relief file</p><div class="b"><a class="see" href="/shop/christmas-ornament-set/">Open this piece</a><a class="et" href="https://larklock.etsy.com/listing/4617096776" target="_blank" rel="noopener">Buy on Etsy ↗</a></div></div></article>
+</div></div></main>
+<button class="ar" id="prev" type="button" aria-label="Previous piece">←</button><button class="ar" id="nx" type="button" aria-label="Next piece">→</button>
+<nav id="cnt" aria-label="Pieces"></nav><div id="ctl"></div><span id="tip" aria-live="polite"></span>
+<div id="in" aria-hidden="true"><p>The Gallery<em>nine carvings, one lamp each</em></p></div>
+<script src="/js/turn.js?v=fd39029b"></script><script src="/js/relief3d.js?v=13de875f"></script><script src="/js/galeria.js?v=d3a1662a"></script>
+</body></html>

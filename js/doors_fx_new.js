@@ -2,7 +2,7 @@
    Shared helpers for the relief scenes are handed on as LKD.h. */
 (function(){
 const {MODES,HEAD,VS,prog,tex,load,still,cover,mob,M}=LKD,{clamp,sm,io,out,mix}=LKD.m;
-const AT={w:{W:1440,H:810,relief:[797.83,176.67,305.13,408.03],board:[304.35,169.69,331.28,618.58]},m:{W:390,H:844,relief:[62.58,39.71,264.84,354.3],board:[72.14,99.36,245.7,458.8]}};
+const AT={w:{W:1440,H:810,relief:[679.41,166.77,356.45,476.47],board:[304.35,169.69,331.28,618.58]},m:{W:390,H:844,relief:[81.57,130.82,226.86,303.83],board:[72.14,99.36,245.7,458.8]}};
 const put=(S,a)=>{const q=AT[mob()?'m':'w'],c=cover(q.W,q.H,S.W,S.H),[x,y,w,h]=q[a];return{x:c.x+(x+w/2)*c.s,y:c.y+(y+h/2)*c.s,w:w*c.s,h:h*c.s};};
 const mul=(a,b)=>{const r=[];for(let c=0;c<3;c++)for(let i=0;i<3;i++)r[c*3+i]=a[i]*b[c*3]+a[3+i]*b[c*3+1]+a[6+i]*b[c*3+2];return r;};
 const rx=a=>[1,0,0,0,Math.cos(a),Math.sin(a),0,-Math.sin(a),Math.cos(a)],ry=a=>[Math.cos(a),0,-Math.sin(a),0,1,0,Math.sin(a),0,Math.cos(a)],rz=a=>[Math.cos(a),Math.sin(a),0,-Math.sin(a),Math.cos(a),0,0,0,1];
