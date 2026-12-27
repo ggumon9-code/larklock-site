@@ -3,7 +3,7 @@
 const {el}=LKX,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
 const flat=(()=>{const c=document.createElement('canvas');c.width=c.height=4;const g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,4,4);return c.toDataURL();})();
 const WOOD=[['walnut','Walnut','#6E4B36'],['oak','Oak','#B98A55'],['maple','Maple','#DDBE92'],['cherry','Cherry','#9A5535']],METAL=[['brass','Brass','#D8A848'],['silver','Silver','#BFC4CB'],['copper','Copper','#C97B52'],['iron','Blackened','#565B63']];
-const M={D10:76,D8:76,D9:76,W1:76,K6:76,K7:76,SM:76};
+const M={D10:76,D8:76,D9:76,W1:76,K6:76,K7:76,SM:76,WA:57,WB:57,WAL:28,WBL:28},DP={WA:[1.18,24],WB:[1.18,24],WAL:[1.18,48],WBL:[1.18,48]};
 const many=(p,n,t)=>[...Array(n)].map((_,i)=>[p+(i+1),t[i]]);
 const COINS=[['CNlion','Lion'],['CNmichael','St. Michael'],['CNspartan','Spartan'],['CNshepherd','Shepherd'],['CNodin','Odin'],['CNskull','Skull'],['CNmori','Memento mori'],['CNtree','Tree of life']];
 const SETS={OK:many('OK',6,['Santa','Snowman','Stag','Tree','Cardinal','Bells']),CNall:COINS,LXdepth:many('LX',10,['Snowflake','Wheel','Snowflake','Star lace','Sunflower','Lotus','Medallion','Snowflake','Rosette','Snowflake'])};
@@ -18,7 +18,7 @@ LKX.light=LKX.LXdepth=c=>{const {P,ctl,reduce,touch}=c,coin=P.g==='laser',set=SE
     B.ready.then(()=>{if(k!==id||!B.w){if(!B.w)c.say('This browser cannot show the live view.');return;}fit();key='';box.style.opacity=1;});}
   function fit(){if(!B||!B.w)return;const w=wrap.clientWidth,h=wrap.clientHeight;U=h/1.55;wall.style.backgroundSize=U*3.6+'px '+U*1.7+'px';const W=B.w*1.24,H=B.h*1.24,s=Math.min((w-28)/B.w,U*1.3/B.w,U*(coin?.8:1)/B.h);cv.style.width=W*s+'px';cv.style.height=H*s+'px';B.s=s;key='';}
   const spec=[];if(set)spec.push({k:'id',t:'seg',l:P.c==='OK'?'Six in the set':`${set.length} in the set`,v:id,o:set});
-  spec.push({k:'m',t:'seg',l:coin?'Metal':'Wood',v:MT[0][0],o:MT.map(m=>[m[0],m[1]])},{k:'d',t:'range',l:'Cut depth',min:25,max:100,v:100,f:v=>coin||P.c==='OK'?v+' %':(.75*v/100).toFixed(2)+' in on a 12 in piece'});
+  spec.push({k:'m',t:'seg',l:coin?'Metal':'Wood',v:MT[0][0],o:MT.map(m=>[m[0],m[1]])},{k:'d',t:'range',l:'Cut depth',min:25,max:100,v:100,f:v=>coin||P.c==='OK'?v+' %':((DP[P.c]||[.75])[0]*v/100).toFixed(2)+` in on a ${(DP[P.c]||[0,12])[1]} in piece`});
   const v=c.ui(ctl,spec,(v,k)=>{if(k==='id'){id=v.id;put();}if(k==='m')want=hex(MT.find(m=>m[0]===v.m)[2]);});
   wrap.onpointermove=e=>{if(T.drag)return T.move(e.clientX,e.clientY);if(A.on&&e.pointerType==='mouse'&&B&&B.w){const r=wrap.getBoundingClientRect(),m=Math.max(B.w,B.h)*B.s*.75;hold((e.clientX-r.left-r.width/2)/m,(e.clientY-r.top-r.height/2)/m);}};
   wrap.onpointerdown=e=>{if(!B||!B.w)return;T.down(e.clientX,e.clientY,B.w*B.s);wrap.setPointerCapture(e.pointerId);wrap.style.cursor='grabbing';};

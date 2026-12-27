@@ -2,7 +2,7 @@
 (()=>{
 const $=s=>document.querySelector(s),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(hover:none)').matches;
 const view=$('#view'),stage=$('#stage'),track=$('#track'),wall=$('.wall'),floor=$('.floor'),bays=[...document.querySelectorAll('.bay')],N=bays.length,WOOD=[110,75,54].map(v=>v/255*1.1);
-const FILE={A3:'/media/a3_nm.webp',OK:'/media/light/OK3.webp'},HM={A3:86,OK:41},T=LKTurn.Turn(reduce);
+const FILE={A3:'/media/a3_nm.webp',OK:'/media/light/OK3.webp'},HM={A3:86,OK:41,WA:57,WB:57},T=LKTurn.Turn(reduce);
 let W,H,U,B,cx,cy,mob,p=0,to=0,z=0,zt=0,prev=0,mine=false,A=LKTurn.Lamp,L={x:A.D[0],y:A.D[1],tx:A.D[0],ty:A.D[1]},intro=!reduce&&!location.hash&&!sessionStorage.getItem('lk_gal'),t0=performance.now();
 const P=bays.map((el,i)=>({el,i,c:el.dataset.c,on:el.querySelector('.on'),fl:el.querySelector('.fl'),lab:el.querySelector('.lab'),lit:0,key:'',R:null,cv:null,s:1}));
 {const k=P.findIndex(q=>'#'+q.c===location.hash);if(k>=0)p=to=k;}
