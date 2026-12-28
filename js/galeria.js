@@ -30,7 +30,7 @@ view.addEventListener('pointerdown',e=>{if(e.target.closest('a,button')||intro)r
 view.addEventListener('pointermove',e=>{if(!dn){if(A.on&&e.pointerType==='mouse'&&Math.abs(p-to)<.3)aim(e);return;}dn.mv=Math.max(dn.mv,Math.hypot(e.clientX-dn.x,e.clientY-dn.y));if(dn.turn)T.move(e.clientX,e.clientY);else if(zt<.5)p=clamp(dn.p-(e.clientX-dn.x)/B,-.3,N-.7);});
 const up=e=>{if(!dn)return;const d=dn;dn=null;view.classList.remove('grab');T.up();if(d.turn){if(d.mv<6&&performance.now()-d.t<400)zt=zt?0:1;}else if(d.mv<6){const i=Math.round(p+(e.clientX-cx)/B);if(zt)zt=0;else if(i!==to)go(i);}else{const v=e.clientX-d.x;go(Math.abs(v)>Math.min(60,B*.12)?d.p-v/B>d.p?Math.ceil(d.p-v/B-.02):Math.floor(d.p-v/B+.02):to);}};
 view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
-{const how=$('.how'),f=()=>how.textContent=(A.on?'Point to light a piece. ':'')+'Drag a piece to turn it. Click it to step closer.'+(A.on?'':' Switch the light on to hold the lamp.');f();A.f.push(f);}
+{const how=$('.how'),f=()=>how.textContent=(A.on?'Point to light a piece. ':'')+'Drag a piece to turn it.'+(mob?' Open it to zoom in.':' Click it to step closer.')+(A.on?'':' Switch the light on to hold the lamp.');f();A.f.push(f);}
 const hold=(x,y)=>{L.tx=x;L.ty=y;mine=true;},bar=LKTurn.Controls({turn:T,get:()=>[L.x/1.05,L.y/1.05],set:(x,y)=>hold(x*1.05,y*1.05)});$('#ctl').append(bar);
 window.__gal={all:0,P,go,state:()=>({p,to,z,intro})};
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-(prev||now))/1000);prev=now;
