@@ -1,6 +1,7 @@
 window.CAT=[{"c":"BL1","g":"blender","n":"Carvable","t":"A picture becomes a relief you can carve","u":"https://superhivemarket.com/products/carvable","a":"blender","k":"carvable"},
 {"c":"BL2","g":"blender","n":"Framekeeper","t":"One shot, every format, nothing reframed by hand","u":"","a":"blender","k":"framekeeper"},
 {"c":"BL3","g":"blender","n":"Stairwright","t":"A staircase from one number","u":"","a":"blender","k":"stairwright"},
+{"c":"YV","e":4650135328,"g":"relief","n":"Yosemite Valley","t":"El Capitan, Bridalveil Fall and Half Dome, carved from real laser-scan data","ph":6,"a":"light","new":1,"k":"yosemite-valley"},
 {"c":"SM","e":4648797140,"g":"relief","n":"Santa Maddalena","t":"The little church below the Odle peaks, carved from real mountain data","ph":6,"a":"light","k":"santa-maddalena"},
 {"c":"WA","e":4649626385,"g":"relief","n":"World Map Relief","t":"The whole Earth with its real ocean floor, 24 inches wide","ph":8,"a":"light","k":"world-map-relief"},
 {"c":"WB","e":4649630237,"g":"relief","n":"Two Hemispheres Map","t":"The world as two discs, like the maps of old atlases","ph":8,"a":"light","k":"two-hemispheres-map"},
