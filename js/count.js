@@ -1,6 +1,6 @@
 /* Visit counter (GoatCounter: no cookies, no personal details). Our own browsers are left out: open larklock.com/?ja once in each of them, ?ja=0 brings the counting back. */
 (()=>{
-const CODE='',K='lk-ja',q=new URLSearchParams(location.search).get('ja');let me=q!==null&&q!=='0';
+const CODE='larklock',K='lk-ja',q=new URLSearchParams(location.search).get('ja');let me=q!==null&&q!=='0';
 try{if(q==='0')localStorage.removeItem(K);else if(me)localStorage.setItem(K,'1');me=me||localStorage.getItem(K)==='1';}catch(e){/* private window: the address alone still works */}
 if(q!==null)addEventListener('DOMContentLoaded',()=>{const d=document.createElement('div');d.setAttribute('role','status');d.lang='pl';d.textContent=me?'Twoje wej\u015bcia nie s\u0105 liczone w tej przegl\u0105darce.':'Wej\u015bcia z tej przegl\u0105darki s\u0105 znowu liczone.';
   d.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;margin:auto;max-width:440px;padding:15px 18px;border-radius:12px;background:#F6F1E7;color:#17352C;font:600 17px/1.4 Manrope,system-ui,sans-serif;text-align:center;box-shadow:0 10px 40px #0009';document.body.append(d);setTimeout(()=>d.remove(),8000);});
